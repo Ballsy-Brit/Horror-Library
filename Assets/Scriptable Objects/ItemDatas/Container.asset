@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1b9c52ce04dec674ca91373e858d91a9, type: 3}
+  m_Name: Container
+  m_EditorClassIdentifier: Assembly-CSharp::ItemData
+  itemName: Container
+  type: 0
+  description: This is a container for the samples
+  icon: {fileID: 6107372149050344221, guid: 9497d5534f1437544a9af1af4a19f63c, type: 3}
+  previewPrefab: {fileID: 8720239945778184571, guid: fc400872ca0d997419f7b9b07e0a8b0f, type: 3}
+  previewZoom: 1
+  previewAngle: {x: 15, y: 25}

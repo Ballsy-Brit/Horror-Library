@@ -1,0 +1,93 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8e3a67769e35b6749a7f311524698674, type: 3}
+  m_Name: DS_01
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueSequence
+  sequenceName: New Dialogue
+  sequenceDescription: 
+  dialogueLines:
+  - speakerName: Receptionist
+    dialogueText: Well, look who's here.....finallly decfided to show up?
+    voiceEventReference:
+      Guid:
+        Data1: -1064988185
+        Data2: 1296924756
+        Data3: 1991029936
+        Data4: 426934462
+      Path: event:/NPC/Dialogue_Lobby_Receptionist01
+    overrideImportance: 0
+    lineImportance: 0
+  - speakerName: Receptionist
+    dialogueText: Your delay has caused quite the ruckus here
+    voiceEventReference:
+      Guid:
+        Data1: -525028122
+        Data2: 1198484089
+        Data3: 514474422
+        Data4: -1420393843
+      Path: event:/NPC/Dialogue_Lobby_Receptionist02
+    overrideImportance: 0
+    lineImportance: 0
+  - speakerName: Player
+    dialogueText: .......Hello there sir.......Sorry, for the delay.
+    voiceEventReference:
+      Guid:
+        Data1: -1729295474
+        Data2: 1292526197
+        Data3: 756056500
+        Data4: 53673162
+      Path: event:/NPC/Dialogue_Lobby_Player_01
+    overrideImportance: 0
+    lineImportance: 0
+  - speakerName: Player
+    dialogueText: You see the elevator, it wasn't quite qorking properly. So I had
+      to walk all the way up.
+    voiceEventReference:
+      Guid:
+        Data1: -2009590238
+        Data2: 1228406433
+        Data3: -1294751063
+        Data4: 143225096
+      Path: event:/NPC/Dialogue_Lobby_Player_02
+    overrideImportance: 0
+    lineImportance: 0
+  - speakerName: Player
+    dialogueText: 'Also, it seems quite odd that the maintenance guy didn''t seem
+      to care...at all. I tried contacting him, through the intercom, several times. '
+    voiceEventReference:
+      Guid:
+        Data1: 966462820
+        Data2: 1178414649
+        Data3: 489143197
+        Data4: -1687749105
+      Path: event:/NPC/Dialogue_Lobby_Player_03
+    overrideImportance: 0
+    lineImportance: 0
+  - speakerName: Player
+    dialogueText: he kept on jabbering about some old keycard. Said I had it with
+      me. I don't know nothing about it.
+    voiceEventReference:
+      Guid:
+        Data1: -986955698
+        Data2: 1279918114
+        Data3: -1499603316
+        Data4: 416052551
+      Path: event:/NPC/Dialogue_Lobby_Player_04
+    overrideImportance: 0
+    lineImportance: 0
+  defaultImportance: 1
+  allowPlayerExit: 1
+  voicePlaybackMode: 0
+  stopVoiceOnAdvance: 1
+  typewriterSpeed: 20
+  instantTypewriter: 0
+  punctuationPauseDuration: 0.2

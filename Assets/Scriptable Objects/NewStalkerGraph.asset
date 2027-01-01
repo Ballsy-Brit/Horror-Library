@@ -1,0 +1,153 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-8493588319163184618
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6716723eb898fc488e23c278193c1f6, type: 3}
+  m_Name: PatrolNode
+  m_EditorClassIdentifier: Assembly-CSharp::AI.Graph.PatrolNode
+  guid: f7c0f819-e517-4df9-bf4d-e832cf5082e5
+  position: {x: -134.1874, y: -476.5799}
+  nodeTitle: Patrol
+  description: 
+  childrenGuids: []
+  baseWeight: 30
+  stateSpecificAudioClips:
+  - {fileID: 8300000, guid: 6cf72e9ece05d894b93bf30ca8a5ad6e, type: 3}
+  nodeAudioPitch: 1
+  nodeAudioVolume: 100
+  stateSpecificBGMTrackId: 
+  stateSpecificBGMContainer: {fileID: 0}
+  patrolSpeed: 2.5
+  waitTimeAtPoint: 0.5
+--- !u!114 &-5795738203906422883
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dd7e4b6478b82d6468e6eaad705309f0, type: 3}
+  m_Name: InvestigateNode
+  m_EditorClassIdentifier: Assembly-CSharp::AI.Graph.InvestigateNode
+  guid: 82ee60a0-177e-4740-8e51-a106444d24c3
+  position: {x: 328.00003, y: -491}
+  nodeTitle: Investigate
+  description: 
+  childrenGuids: []
+  baseWeight: 40
+  stateSpecificAudioClips: []
+  nodeAudioPitch: 1
+  nodeAudioVolume: 5
+  stateSpecificBGMTrackId: Laughing
+  stateSpecificBGMContainer: {fileID: 11400000, guid: 7d5fbfd5be9bed2499e8a33916c0defb, type: 2}
+  investigateSpeed: 7
+  loseInterestDistance: 25
+  minSuspicionToInvestigate: 5
+--- !u!114 &-2894388479199024587
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3f035f8884677a2418c49fd9a86e6dd4, type: 3}
+  m_Name: ChaseNode
+  m_EditorClassIdentifier: Assembly-CSharp::AI.Graph.ChaseNode
+  guid: 2be1ac59-678b-4405-a75f-05a4202ed32d
+  position: {x: 718.0409, y: -490.99994}
+  nodeTitle: Chase
+  description: 
+  childrenGuids: []
+  baseWeight: 50
+  stateSpecificAudioClips: []
+  nodeAudioPitch: 1
+  nodeAudioVolume: 5
+  stateSpecificBGMTrackId: Laughing
+  stateSpecificBGMContainer: {fileID: 11400000, guid: 7d5fbfd5be9bed2499e8a33916c0defb, type: 2}
+  chaseSpeed: 15
+  loseInterestDistance: 50
+  gracePeriodAfterLosingVision: 0
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 847709317c5975d4699f0d8237785e07, type: 3}
+  m_Name: NewStalkerGraph
+  m_EditorClassIdentifier: Assembly-CSharp::AI.Graph.EnemyBehaviorGraph
+  nodes:
+  - {fileID: -8493588319163184618}
+  - {fileID: -5795738203906422883}
+  - {fileID: -2894388479199024587}
+  - {fileID: 5727687191674838775}
+  - {fileID: 1158668301340162433}
+--- !u!114 &1158668301340162433
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6fc19be17622234498fde4d0e45456cb, type: 3}
+  m_Name: StalkNode
+  m_EditorClassIdentifier: Assembly-CSharp::AI.Graph.StalkNode
+  guid: 708ba5f3-2e8c-4837-842e-ba6465cdb72a
+  position: {x: 1574.3484, y: -494.0001}
+  nodeTitle: Stalk
+  description: 
+  childrenGuids: []
+  baseWeight: 35
+  stateSpecificAudioClips: []
+  nodeAudioPitch: 1
+  nodeAudioVolume: 5
+  stateSpecificBGMTrackId: Laughing
+  stateSpecificBGMContainer: {fileID: 11400000, guid: 7d5fbfd5be9bed2499e8a33916c0defb, type: 2}
+  stalkSpeed: 2
+  optimalStalkDistance: 10
+  positionUpdateRate: 2
+  tensionThreshold: 60
+--- !u!114 &5727687191674838775
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b50c91d2cffca78479522098aaac8e98, type: 3}
+  m_Name: SearchNode
+  m_EditorClassIdentifier: Assembly-CSharp::AI.Graph.SearchNode
+  guid: 4296e58a-7885-4d97-895b-e9157995ed57
+  position: {x: 1137.8016, y: -494}
+  nodeTitle: Search
+  description: 
+  childrenGuids: []
+  baseWeight: 45
+  stateSpecificAudioClips: []
+  nodeAudioPitch: 1
+  nodeAudioVolume: 5
+  stateSpecificBGMTrackId: Laughing
+  stateSpecificBGMContainer: {fileID: 11400000, guid: 7d5fbfd5be9bed2499e8a33916c0defb, type: 2}
+  searchSpeed: 9
+  searchRadius: 30
+  timeBetweenWanders: 5
+  totalSearchTime: 15
+  suspicionThreshold: 10

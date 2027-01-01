@@ -1,0 +1,104 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 36a35c0581a3f474c89f42db8687a09a, type: 3}
+  m_Name: TitleCard_New
+  m_EditorClassIdentifier: Assembly-CSharp::Practice3D.Quests.TitleCard
+  layers:
+  - text: The Lobby
+    fontSize: 86
+    color: {r: 1, g: 1, b: 1, a: 1}
+    fontStyle: 1
+    letterSpacing: 4
+    uppercase: 1
+    font: {fileID: 12800000, guid: a7c28d25a73634c4986f4246d217332c, type: 3}
+    startDelay: 0
+    fadeInDuration: 0.8
+    holdDuration: 0
+    fadeOutDuration: 0.8
+    enterTransition: 1
+    exitTransition: 1
+    slideDistance: 30
+    scaleFrom: 0.9
+    ease: 1
+    offset: {x: 0, y: 0}
+    shift: 0
+    shiftBy: {x: 0, y: -30}
+    shiftDelay: 1
+    shiftDuration: 0.8
+    shiftScale: 1
+    dockToTracker: 0
+    dockTarget: 0
+    audioOnShow:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+  - text: Report to the receptionist
+    fontSize: 68
+    color: {r: 1, g: 1, b: 1, a: 1}
+    fontStyle: 1
+    letterSpacing: 4
+    uppercase: 0
+    font: {fileID: 12800000, guid: a7c28d25a73634c4986f4246d217332c, type: 3}
+    startDelay: 1
+    fadeInDuration: 0.8
+    holdDuration: 1
+    fadeOutDuration: 0.8
+    enterTransition: 1
+    exitTransition: 1
+    slideDistance: 30
+    scaleFrom: 0.9
+    ease: 1
+    offset: {x: 0, y: 0}
+    shift: 0
+    shiftBy: {x: 0, y: 0}
+    shiftDelay: 1
+    shiftDuration: 0.8
+    shiftScale: 1
+    dockToTracker: 1
+    dockTarget: 1
+    audioOnShow:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+  layout: 0
+  stackSpacing: 8
+  anchor: 0
+  screenOffset: {x: 0, y: 0}
+  edgeMargin: 48
+  totalDuration: 0
+  dimAmount: 0.455
+  dimColor: {r: 0, g: 0, b: 0, a: 1}
+  dimFadeDuration: 0.5
+  startAudio:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  endAudio:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  bgmContainer: {fileID: 0}
+  bgmTrackId: Main
+  bgmTimelineOffset: 0
+  priority: 0

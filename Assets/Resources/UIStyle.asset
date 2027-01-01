@@ -1,0 +1,366 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8baec8783579be4449020091f8de44af, type: 3}
+  m_Name: UIStyle
+  m_EditorClassIdentifier: Practice3D.UI.Runtime::Practice3D.UI.UIStyleSettings
+  backdropOpacity: 0.621
+  panelOpacity: 0.621
+  backdrop: {r: 0, g: 0, b: 0, a: 1}
+  background: {r: 0, g: 0, b: 0, a: 1}
+  panel: {r: 0, g: 0, b: 0, a: 1}
+  border: {r: 0.4509804, g: 0.12479426, b: 0.058823515, a: 1}
+  text: {r: 0.8862745, g: 0.85490197, b: 0.8235294, a: 1}
+  textDim: {r: 0.50980395, g: 0.47843137, b: 0.45882353, a: 1}
+  accent: {r: 0.84313726, g: 0.1254902, b: 0.17254902, a: 1}
+  accentHover: {r: 0.95686275, g: 0.21568628, b: 0.24705882, a: 1}
+  button: {r: 0.08627451, g: 0.07450981, b: 0.08235294, a: 1}
+  buttonHover: {r: 0.23529412, g: 0.078431375, b: 0.09411765, a: 1}
+  font: {fileID: 12800000, guid: a7c28d25a73634c4986f4246d217332c, type: 3}
+  titleSize: 70
+  buttonSize: 20
+  hintSize: 8
+  mainPanelWidth: 600
+  mainPanelHeightAuto: 0
+  mainPanelHeight: 700
+  mainPanelMaxWidthPercent: 67
+  pausePanelWidth: 420
+  pausePanelHeightAuto: 1
+  pausePanelHeight: 0
+  pausePanelMaxWidthPercent: 70
+  settingsPanelWidth: 680
+  settingsPanelHeightAuto: 1
+  settingsPanelHeight: 0
+  settingsPanelMaxWidthPercent: 100
+  confirmPanelWidth: 600
+  menuPanelPadding: 24
+  worldPanelWidthPercent: 80
+  worldPanelHeightPercent: 80
+  tabHeight: 38
+  journalListWidth: 460
+  inventoryInfoWidth: 340
+  itemSlotSize: 128
+  itemSlotSpacing: 10
+  itemPreviewHeight: 260
+  mapMinHeight: 240
+  buttons:
+    height: 44
+    textSize: 16
+    paddingHorizontal: 14
+    paddingVertical: 3
+    spacing: 27
+    letterSpacing: 8
+    borderWidth: 1
+    accentBarWidth: 5
+    cornerRadius: 0
+    textAlign: 0
+    width: 0
+    placement: 0
+  tabTextSize: 20
+  closeButtonWidth: 220
+  closeButtonHeight: 44
+  closeButtonAlign: 1
+  mainButtons:
+    enabled: 0
+    style:
+      height: 44
+      textSize: 16
+      paddingHorizontal: 14
+      paddingVertical: 0
+      spacing: 8
+      letterSpacing: 1.6
+      borderWidth: 1
+      accentBarWidth: 5
+      cornerRadius: 0
+      textAlign: 0
+      width: 0
+      placement: 0
+  pauseButtons:
+    enabled: 0
+    style:
+      height: 44
+      textSize: 16
+      paddingHorizontal: 14
+      paddingVertical: 0
+      spacing: 8
+      letterSpacing: 1.6
+      borderWidth: 1
+      accentBarWidth: 5
+      cornerRadius: 0
+      textAlign: 0
+      width: 0
+      placement: 0
+  settingsButtons:
+    enabled: 0
+    style:
+      height: 44
+      textSize: 40
+      paddingHorizontal: 14
+      paddingVertical: 0
+      spacing: 8
+      letterSpacing: 1.6
+      borderWidth: 1
+      accentBarWidth: 5
+      cornerRadius: 0
+      textAlign: 0
+      width: 0
+      placement: 0
+  worldButtons:
+    enabled: 0
+    style:
+      height: 44
+      textSize: 16
+      paddingHorizontal: 14
+      paddingVertical: 0
+      spacing: 8
+      letterSpacing: 1.6
+      borderWidth: 1
+      accentBarWidth: 5
+      cornerRadius: 0
+      textAlign: 0
+      width: 0
+      placement: 0
+  confirmButtons:
+    enabled: 0
+    style:
+      height: 44
+      textSize: 16
+      paddingHorizontal: 14
+      paddingVertical: 0
+      spacing: 8
+      letterSpacing: 1.6
+      borderWidth: 1
+      accentBarWidth: 5
+      cornerRadius: 0
+      textAlign: 0
+      width: 0
+      placement: 0
+  saveLoadButtons:
+    enabled: 0
+    style:
+      height: 44
+      textSize: 16
+      paddingHorizontal: 14
+      paddingVertical: 0
+      spacing: 8
+      letterSpacing: 1.6
+      borderWidth: 1
+      accentBarWidth: 5
+      cornerRadius: 0
+      textAlign: 0
+      width: 0
+      placement: 0
+  settingsLabelWidth: 165
+  settingsContentMinHeight: 350
+  backgroundMode: 0
+  backgroundImage: {fileID: 0}
+  imageFit: 0
+  backgroundVideo: {fileID: 0}
+  backgroundDim: 0.35
+  menuHorizontal: 1
+  menuVertical: 1
+  menuMarginPercent: 8
+  titleText: OUROBOROS
+  titleSprite: {fileID: 0}
+  logoHeight: 180
+  titleColor: {r: 0.84313726, g: 0.1254902, b: 0.17254902, a: 1}
+  tagline: Demo Build
+  screenTitleStyle:
+    align: 0
+    size: 40
+    letterSpacing: -1
+    indentLeft: 0
+    indentRight: 0
+    spaceAbove: -1
+    spaceBelow: -1
+  showSubtitle: 0
+  subtitleStyle:
+    align: 0
+    size: 0
+    letterSpacing: -1
+    indentLeft: 0
+    indentRight: 0
+    spaceAbove: -1
+    spaceBelow: -1
+    placement: 0
+  showHint: 1
+  hintStyle:
+    align: 0
+    size: 0
+    letterSpacing: -1
+    indentLeft: 0
+    indentRight: 0
+    spaceAbove: -1
+    spaceBelow: -1
+    placement: 0
+  screenText:
+  - screenId: World
+    titleText: 
+    subtitleText: 
+    hintText: 
+    subtitle: 0
+    hint: 0
+    titleLook:
+      enabled: 0
+      style:
+        align: 0
+        size: 0
+        letterSpacing: 0
+        indentLeft: 0
+        indentRight: 0
+        spaceAbove: 0
+        spaceBelow: 0
+    subtitleLook:
+      enabled: 0
+      style:
+        align: 0
+        size: 0
+        letterSpacing: 0
+        indentLeft: 0
+        indentRight: 0
+        spaceAbove: 0
+        spaceBelow: 0
+        placement: 0
+    hintLook:
+      enabled: 0
+      style:
+        align: 0
+        size: 0
+        letterSpacing: 0
+        indentLeft: 0
+        indentRight: 0
+        spaceAbove: 0
+        spaceBelow: 0
+        placement: 0
+  settingsLabelText:
+    align: 0
+    size: 0
+    letterSpacing: -1
+    indentLeft: 0
+    indentRight: 0
+    spaceAbove: -1
+    spaceBelow: -1
+  settingsValueText:
+    align: 0
+    size: 0
+    letterSpacing: -1
+    indentLeft: 0
+    indentRight: 0
+    spaceAbove: -1
+    spaceBelow: -1
+  settingsRowSpacing: -1
+  confirmMessageText:
+    align: 0
+    size: 0
+    letterSpacing: -1
+    indentLeft: 0
+    indentRight: 0
+    spaceAbove: -1
+    spaceBelow: -1
+  inventoryCountText:
+    align: 0
+    size: 0
+    letterSpacing: -1
+    indentLeft: 0
+    indentRight: 0
+    spaceAbove: -1
+    spaceBelow: -1
+  inventoryInfoTitleText:
+    align: 0
+    size: 0
+    letterSpacing: -1
+    indentLeft: 0
+    indentRight: 0
+    spaceAbove: -1
+    spaceBelow: -1
+  inventoryInfoTypeText:
+    align: 0
+    size: 0
+    letterSpacing: -1
+    indentLeft: 0
+    indentRight: 0
+    spaceAbove: -1
+    spaceBelow: -1
+  inventoryInfoBodyText:
+    align: 0
+    size: 0
+    letterSpacing: -1
+    indentLeft: 0
+    indentRight: 0
+    spaceAbove: -1
+    spaceBelow: -1
+  journalListHeaderText:
+    align: 0
+    size: 0
+    letterSpacing: -1
+    indentLeft: 0
+    indentRight: 0
+    spaceAbove: -1
+    spaceBelow: -1
+  journalEntryText:
+    align: 0
+    size: 0
+    letterSpacing: -1
+    indentLeft: 0
+    indentRight: 0
+    spaceAbove: -1
+    spaceBelow: -1
+  journalDetailTitleText:
+    align: 0
+    size: 62
+    letterSpacing: -1
+    indentLeft: 0
+    indentRight: 0
+    spaceAbove: -1
+    spaceBelow: -1
+  journalDetailBodyText:
+    align: 0
+    size: 40
+    letterSpacing: -1
+    indentLeft: 0
+    indentRight: 0
+    spaceAbove: -1
+    spaceBelow: -1
+  journalDetailPadding: -1
+  journalDetailMaxWidth: 0
+  mapHintText:
+    align: 0
+    size: 0
+    letterSpacing: -1
+    indentLeft: 0
+    indentRight: 0
+    spaceAbove: -1
+    spaceBelow: -1
+  mapButtonText:
+    align: 0
+    size: 0
+    letterSpacing: -1
+    indentLeft: 0
+    indentRight: 0
+    spaceAbove: -1
+    spaceBelow: -1
+  showLoadingScreen: 1
+  loadingScreenId: Loading
+  loadingImages:
+  - {fileID: 2800000, guid: 192556226824d3f4aafc66f05768600e, type: 3}
+  loadingSlideSeconds: 5
+  loadingFadeSeconds: 0.6
+  loadingShuffle: 0
+  loadingImageFit: 0
+  loadingDim: 0.35
+  loadingMinSeconds: 1.5
+  showLoadingBar: 1
+  panelMaterial: {fileID: 2100000, guid: 2b3ffa68defb56146b0295f87a08aa7f, type: 2}
+  buttonMaterial: {fileID: 2100000, guid: a9c94ab611961e34b8c3f534ef57d5a6, type: 2}
+  titleMaterial: {fileID: 2100000, guid: 2cbbcaac17f95584cbd335e02dd4ddc7, type: 2}
+  menuBackgroundMaterial: {fileID: 2100000, guid: bf409d4978913ec4aadae012ab2505d4, type: 2}
+  shaderBindings: []
+  generatedSheet: {fileID: 7433441132597879392, guid: 42532a3749674ac4c8b50421c3d99432, type: 3}

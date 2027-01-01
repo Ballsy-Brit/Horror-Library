@@ -1,0 +1,452 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d3c160a154e683469f607a5fc2ff367, type: 3}
+  m_Name: UIConfig
+  m_EditorClassIdentifier: Practice3D.UI.Runtime::Practice3D.UI.UIConfig
+  mainMenuScene:
+    guid: 0de1a5de855075649ae6e6c1b2bac900
+    path: Assets/Scenes/Game/MainMenu.unity
+    name: MainMenu
+  gameScene:
+    guid: 2c3d440040443464b859edd00cf10b08
+    path: Assets/Scenes/Game/01 (Stylized).unity
+    name: 01 (Stylized)
+  sceneOrder:
+  - guid: 0de1a5de855075649ae6e6c1b2bac900
+    path: Assets/Scenes/Game/MainMenu.unity
+    name: MainMenu
+  - guid: 2c3d440040443464b859edd00cf10b08
+    path: Assets/Scenes/Game/01 (Stylized).unity
+    name: 01 (Stylized)
+  sceneRules:
+  - scene:
+      guid: 0de1a5de855075649ae6e6c1b2bac900
+      path: Assets/Scenes/Game/MainMenu.unity
+      name: MainMenu
+    kind: 0
+    showOnStart:
+      id: MainMenu
+    additiveScenes: []
+  - scene:
+      guid: 2c3d440040443464b859edd00cf10b08
+      path: Assets/Scenes/Game/01 (Stylized).unity
+      name: 01 (Stylized)
+    kind: 1
+    showOnStart:
+      id: 
+    additiveScenes: []
+  screens:
+  - id: MainMenu
+    prefab: {fileID: 9107438205921522660, guid: cf80d93cb99552d4097cab178e9678d1, type: 3}
+    pausesGame: 0
+    startHidden: 1
+    closeOnBack: 1
+    backOpensScreen:
+      id: ConfirmQuit
+    hidesScreensBelow: 0
+    defaultFocusButton: NewGameButton
+    buttons:
+    - buttonName: NewGameButton
+      action: 8
+      targetScreen:
+        id: 
+      scene:
+        guid: 2c3d440040443464b859edd00cf10b08
+        path: Assets/Scenes/Game/01 (Stylized).unity
+        name: 01 (Stylized)
+      tabIndex: 0
+      customActionId: 
+    - buttonName: ContinueButton
+      action: 13
+      targetScreen:
+        id: 
+      scene:
+        guid: 
+        path: 
+        name: 
+      tabIndex: 0
+      customActionId: Continue
+    - buttonName: SettingsButton
+      action: 1
+      targetScreen:
+        id: Settings
+      scene:
+        guid: 
+        path: 
+        name: 
+      tabIndex: 0
+      customActionId: 
+    - buttonName: QuitButton
+      action: 1
+      targetScreen:
+        id: ConfirmQuit
+      scene:
+        guid: 
+        path: 
+        name: 
+      tabIndex: 0
+      customActionId: 
+    - buttonName: LoadGameButton
+      action: 1
+      targetScreen:
+        id: SaveLoad
+      scene:
+        guid: 
+        path: 
+        name: 
+      tabIndex: 0
+      customActionId: 
+    tabs: []
+    defaultTab: 0
+    settings: []
+  - id: Pause
+    prefab: {fileID: 5415674507639368825, guid: 99fd4c00885b5b2489519573474837da, type: 3}
+    pausesGame: 1
+    startHidden: 1
+    closeOnBack: 1
+    backOpensScreen:
+      id: 
+    hidesScreensBelow: 0
+    defaultFocusButton: ResumeButton
+    buttons:
+    - buttonName: ResumeButton
+      action: 2
+      targetScreen:
+        id: Pause
+      scene:
+        guid: 
+        path: 
+        name: 
+      tabIndex: 0
+      customActionId: 
+    - buttonName: SettingsButton
+      action: 1
+      targetScreen:
+        id: Settings
+      scene:
+        guid: 
+        path: 
+        name: 
+      tabIndex: 0
+      customActionId: 
+    - buttonName: QuitToDesktopButton
+      action: 1
+      targetScreen:
+        id: ConfirmQuit
+      scene:
+        guid: 
+        path: 
+        name: 
+      tabIndex: 0
+      customActionId: 
+    - buttonName: ExitToMainButton
+      action: 7
+      targetScreen:
+        id: 
+      scene:
+        guid: 0de1a5de855075649ae6e6c1b2bac900
+        path: Assets/Scenes/Game/MainMenu.unity
+        name: MainMenu
+      tabIndex: 0
+      customActionId: 
+    - buttonName: LoadGameButton
+      action: 1
+      targetScreen:
+        id: SaveLoad
+      scene:
+        guid: 
+        path: 
+        name: 
+      tabIndex: 0
+      customActionId: 
+    tabs: []
+    defaultTab: 0
+    settings: []
+  - id: Settings
+    prefab: {fileID: 6264604660791576787, guid: 20dd7a7894e623847b06c22bba0f02b9, type: 3}
+    pausesGame: 0
+    startHidden: 1
+    closeOnBack: 1
+    backOpensScreen:
+      id: 
+    hidesScreensBelow: 1
+    defaultFocusButton: BackButton
+    buttons:
+    - buttonName: BackButton
+      action: 2
+      targetScreen:
+        id: 
+      scene:
+        guid: 
+        path: 
+        name: 
+      tabIndex: 0
+      customActionId: 
+    tabs:
+    - tabButtonName: TabVideoButton
+      panelName: VideoPanel
+    - tabButtonName: TabAudioButton
+      panelName: AudioPanel
+    - tabButtonName: TabGameplayButton
+      panelName: GameplayPanel
+    defaultTab: 0
+    settings:
+    - elementName: FullscreenToggle
+      key: fullscreen
+    - elementName: QualityDropdown
+      key: quality
+    - elementName: ResolutionDropdown
+      key: resolution
+    - elementName: MasterVolumeSlider
+      key: master_volume
+    - elementName: MusicVolumeSlider
+      key: music_volume
+    - elementName: SfxVolumeSlider
+      key: sfx_volume
+    - elementName: MouseSensitivitySlider
+      key: mouse_sensitivity
+    - elementName: InvertYToggle
+      key: invert_y
+  - id: World
+    prefab: {fileID: 8158321083871949953, guid: ed61c6617662d52498c0b3c616bcd31e, type: 3}
+    pausesGame: 1
+    startHidden: 1
+    closeOnBack: 1
+    backOpensScreen:
+      id: 
+    hidesScreensBelow: 0
+    defaultFocusButton: TabInventoryButton
+    buttons:
+    - buttonName: CloseButton
+      action: 2
+      targetScreen:
+        id: 
+      scene:
+        guid: 
+        path: 
+        name: 
+      tabIndex: 0
+      customActionId: 
+    tabs:
+    - tabButtonName: TabInventoryButton
+      panelName: InventoryPanel
+    - tabButtonName: TabJournalButton
+      panelName: JournalPanel
+    - tabButtonName: TabMapButton
+      panelName: MapPanel
+    defaultTab: 0
+    settings: []
+  - id: GameOver
+    prefab: {fileID: 8886447616541008869, guid: 03d25460ae20991428c67e7b9513f775, type: 3}
+    pausesGame: 1
+    startHidden: 1
+    closeOnBack: 0
+    backOpensScreen:
+      id: 
+    hidesScreensBelow: 0
+    defaultFocusButton: RetryButton
+    buttons:
+    - buttonName: RetryButton
+      action: 10
+      targetScreen:
+        id: 
+      scene:
+        guid: 
+        path: 
+        name: 
+      tabIndex: 0
+      customActionId: 
+    - buttonName: MainMenuButton
+      action: 7
+      targetScreen:
+        id: 
+      scene:
+        guid: 
+        path: 
+        name: 
+      tabIndex: 0
+      customActionId: 
+    tabs: []
+    defaultTab: 0
+    settings: []
+  - id: ConfirmQuit
+    prefab: {fileID: 5075207417765882503, guid: 3bb2ae59536cd264e8ccd632bc30a104, type: 3}
+    pausesGame: 0
+    startHidden: 1
+    closeOnBack: 1
+    backOpensScreen:
+      id: 
+    hidesScreensBelow: 1
+    defaultFocusButton: NoButton
+    buttons:
+    - buttonName: YesButton
+      action: 11
+      targetScreen:
+        id: 
+      scene:
+        guid: 
+        path: 
+        name: 
+      tabIndex: 0
+      customActionId: 
+    - buttonName: NoButton
+      action: 2
+      targetScreen:
+        id: ConfirmQuit
+      scene:
+        guid: 
+        path: 
+        name: 
+      tabIndex: 0
+      customActionId: 
+    tabs: []
+    defaultTab: 0
+    settings: []
+  - id: SaveLoad
+    prefab: {fileID: 8045640508132585925, guid: a0d8d97edf6693d41a4923e917ef3f43, type: 3}
+    pausesGame: 1
+    startHidden: 1
+    closeOnBack: 1
+    backOpensScreen:
+      id: 
+    hidesScreensBelow: 1
+    defaultFocusButton: BackButton
+    buttons:
+    - buttonName: BackButton
+      action: 2
+      targetScreen:
+        id: SaveLoad
+      scene:
+        guid: 
+        path: 
+        name: 
+      tabIndex: 0
+      customActionId: 
+    tabs: []
+    defaultTab: 0
+    settings: []
+  - id: SaveConfirm
+    prefab: {fileID: 5734239303765554903, guid: a7d6bc5e378fa60448a6868442eed6f7, type: 3}
+    pausesGame: 0
+    startHidden: 1
+    closeOnBack: 1
+    backOpensScreen:
+      id: 
+    hidesScreensBelow: 0
+    defaultFocusButton: NoButton
+    buttons:
+    - buttonName: NoButton
+      action: 2
+      targetScreen:
+        id: SaveConfirm
+      scene:
+        guid: 
+        path: 
+        name: 
+      tabIndex: 0
+      customActionId: 
+    tabs: []
+    defaultTab: 0
+    settings: []
+  - id: Loading
+    prefab: {fileID: 4744777895660587384, guid: 29132679b45b2c541af0f91e7d5c705b, type: 3}
+    pausesGame: 0
+    startHidden: 1
+    closeOnBack: 0
+    backOpensScreen:
+      id: 
+    hidesScreensBelow: 0
+    defaultFocusButton: 
+    buttons: []
+    tabs: []
+    defaultTab: 0
+    settings: []
+  pauseScreenId: Pause
+  inputAsset: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  gameplayMaps:
+  - Player
+  hotkeys:
+  - label: Back
+    action: {fileID: -3454245323357758650, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+    behaviour: 0
+    screen:
+      id: 
+    tabIndex: 0
+    gameplayScenesOnly: 0
+  - label: Inventory
+    action: {fileID: -8354314888775779927, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+    behaviour: 2
+    screen:
+      id: World
+    tabIndex: 0
+    gameplayScenesOnly: 1
+  - label: Journal
+    action: {fileID: 3595168828376283361, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+    behaviour: 2
+    screen:
+      id: World
+    tabIndex: 1
+    gameplayScenesOnly: 1
+  - label: Map
+    action: {fileID: -3804677107124154620, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+    behaviour: 2
+    screen:
+      id: World
+    tabIndex: 2
+    gameplayScenesOnly: 1
+  panelSettings: {fileID: 11400000, guid: a7299e9fdfed476438a2731719696ad1, type: 2}
+  themes:
+  - {fileID: 7433441132597879392, guid: 662ba064968a8e646825b42661a6f154, type: 3}
+  defaultTheme: 0
+  style: {fileID: 11400000, guid: daa039d47aeb8614cb23850899e90f33, type: 2}
+  lockCursorInGameplay: 1
+  settingDefaults:
+  - key: master_volume
+    type: 0
+    value: 1
+    min: 0
+    max: 1
+  - key: music_volume
+    type: 0
+    value: 1
+    min: 0
+    max: 1
+  - key: sfx_volume
+    type: 0
+    value: 1
+    min: 0
+    max: 1
+  - key: fullscreen
+    type: 1
+    value: 1
+    min: 0
+    max: 1
+  - key: mouse_sensitivity
+    type: 0
+    value: 1
+    min: 1
+    max: 10
+  - key: invert_y
+    type: 1
+    value: 0
+    min: 0
+    max: 1
+  audioMixer: {fileID: 0}
+  mixerParams:
+  - key: master_volume
+    parameter: MasterVolume
+  - key: music_volume
+    parameter: MusicVolume
+  - key: sfx_volume
+    parameter: SfxVolume
+  legacy_pauseMenuPrefab: {fileID: 0}
+  legacy_worldMenuPrefab: {fileID: 0}

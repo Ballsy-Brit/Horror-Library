@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca1fe1175e8c8ff44b07fe8878a47d38, type: 3}
+  m_Name: SaveConfig
+  m_EditorClassIdentifier: Assembly-CSharp::Practice3D.Saving.SaveConfig
+  manualSlots: 10
+  useAutosave: 1
+  folderName: Saves
+  fileExtension: .sav
+  keepBackup: 1
+  saveLoadScreenId: SaveLoad
+  confirmScreenId: SaveConfirm
+  mainMenuScreenId: MainMenu
+  continueButtonName: ContinueButton
+  sceneLabels:
+  - scene:
+      guid: a77dbe4dc847d8041b8e44a93959f261
+      path: Assets/Scenes/Levels/01.unity
+      name: 01
+    label: Scene 01
+  itemDatabase:
+  - {fileID: 11400000, guid: 2464b37dc7fe4484bafa9d45785ef060, type: 2}
+  - {fileID: 11400000, guid: d64a6579cbde0c743a75b90a062b178f, type: 2}
+  - {fileID: 11400000, guid: 5ddc761a9b62b814e8e6e21289fcdab6, type: 2}
+  - {fileID: 11400000, guid: 1140bc37506643e469590c1a6bbfd8e8, type: 2}

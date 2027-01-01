@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec3003d3c6961004c9116c2ef103a574, type: 3}
+  m_Name: Quest_New
+  m_EditorClassIdentifier: Assembly-CSharp::Practice3D.Quests.QuestDefinition
+  id: report
+  title: Report to the Receptionist
+  description: 
+  extraInstructions: 
+  category: 0
+  showInJournal: 1
+  objectiveOrder: 0
+  objectives:
+  - id: objective_1
+    type: 1
+    targetId: recept
+    description: Report to the receptionist about your arrival
+    requiredCount: 0
+    optional: 0
+    showInTracker: 1
+    showOnMap: 1
+    mapMarkerId: quest_01
+  autoAccept: 0
+  trackOnAccept: 0
+  startedCardOverride: {fileID: 0}
+  completedCardOverride: {fileID: 0}
+  failedCardOverride: {fileID: 0}
+  silent: 0
+  onAcceptActions: []
+  onCompleteActions: []
+  onFailActions: []

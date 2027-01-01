@@ -1,0 +1,83 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-6457144212519750559
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3f035f8884677a2418c49fd9a86e6dd4, type: 3}
+  m_Name: ChaseNode
+  m_EditorClassIdentifier: Assembly-CSharp::AI.Graph.ChaseNode
+  guid: 522d24b5-0373-42c0-9a9a-a397adb19a99
+  position: {x: 180, y: 239.61386}
+  nodeTitle: ChaseNode
+  description: 
+  childrenGuids:
+  - 512a753d-cd87-4f51-8d64-998315d9974e
+  baseWeight: 60
+  chaseSpeed: 10
+  instantChaseDistance: 5
+  loseInterestDistance: 40
+  chaseDurationAfterLosingSight: 5
+--- !u!114 &-5177317406274185665
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6716723eb898fc488e23c278193c1f6, type: 3}
+  m_Name: PatrolNode
+  m_EditorClassIdentifier: Assembly-CSharp::AI.Graph.PatrolNode
+  guid: 512a753d-cd87-4f51-8d64-998315d9974e
+  position: {x: -73.002, y: -140}
+  nodeTitle: PatrolNode
+  description: 
+  childrenGuids:
+  - 5ee857fa-4661-4f17-9f90-576d8e485e01
+  baseWeight: 10
+  patrolSpeed: 6
+  waitTimeAtPoint: 0.5
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 847709317c5975d4699f0d8237785e07, type: 3}
+  m_Name: StalkerBrain
+  m_EditorClassIdentifier: Assembly-CSharp::AI.Graph.EnemyBehaviorGraph
+  nodes:
+  - {fileID: -5177317406274185665}
+  - {fileID: 886049290395923908}
+  - {fileID: -6457144212519750559}
+--- !u!114 &886049290395923908
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dd7e4b6478b82d6468e6eaad705309f0, type: 3}
+  m_Name: InvestigateNode
+  m_EditorClassIdentifier: Assembly-CSharp::AI.Graph.InvestigateNode
+  guid: 5ee857fa-4661-4f17-9f90-576d8e485e01
+  position: {x: 320.85007, y: -159.022}
+  nodeTitle: InvestigateNode
+  description: 
+  childrenGuids:
+  - 522d24b5-0373-42c0-9a9a-a397adb19a99
+  baseWeight: 50
+  investigateSpeed: 8
+  loseInterestDistance: 40

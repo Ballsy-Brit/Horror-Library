@@ -1,0 +1,11 @@
+/* Theme files ONLY redefine variables. Never put real rules here. */
+:root {
+    --color-bg: rgb(12, 8, 8);
+    --color-panel: rgb(28, 18, 18);
+    --color-panel-hover: rgb(48, 26, 26);
+    --color-border: rgb(110, 30, 30);
+    --color-text: rgb(235, 225, 220);
+    --color-text-dim: rgb(150, 135, 130);
+    --color-accent: rgb(190, 40, 40);
+    --color-accent-hover: rgb(230, 70, 60);
+}

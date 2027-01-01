@@ -1,0 +1,5 @@
+/* Paste/adapt in your screens.uss: use var(--...) for EVERY colour so themes work. */
+.menu-panel   { background-color: var(--color-panel); border-color: var(--color-border); color: var(--color-text); }
+.menu-button  { background-color: var(--color-panel); color: var(--color-text); border-color: var(--color-border); }
+.menu-button:hover, .menu-button:focus { background-color: var(--color-panel-hover); border-color: var(--color-accent-hover); }
+.tab--active  { background-color: var(--color-accent); color: var(--color-text); }  /* added/removed by the tab handler */

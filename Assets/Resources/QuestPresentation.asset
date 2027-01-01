@@ -1,0 +1,82 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 623a27e2ddf4470418a8cb8708422750, type: 3}
+  m_Name: QuestPresentation
+  m_EditorClassIdentifier: Assembly-CSharp::Practice3D.Quests.QuestPresentationSettings
+  panelSettings: {fileID: 11400000, guid: a7299e9fdfed476438a2731719696ad1, type: 2}
+  sortingOrder: 0
+  announcements:
+    enabled: 1
+    questStarted: {fileID: 11400000, guid: 897f68b0621d0ac47a6d18673c9114a1, type: 2}
+    objectiveUpdated: {fileID: 0}
+    questCompleted: {fileID: 0}
+    questFailed: {fileID: 0}
+    queueMode: 0
+    gapBetweenCards: 0.25
+    playWhilePaused: 0
+    holdDuringDialogue: 1
+  dock:
+    mode: 1
+    duration: 1.1
+    ease: 3
+  tracker:
+    enabled: 1
+    mode: 0
+    anchor: 0
+    margin: {x: 32, y: 0}
+    width: 340
+    showTitle: 1
+    showDescription: 0
+    showExtraInstructions: 1
+    objectives: 1
+    showProgressCounts: 1
+    showCompletedObjectives: 1
+    completedPrefix: "\u2713 "
+    pendingPrefix: "\u2022 "
+    backgroundColor: {r: 0, g: 0, b: 0, a: 0.35}
+    accentColor: {r: 0.78, g: 0.12, b: 0.12, a: 1}
+    accentWidth: 3
+    titleColor: {r: 1, g: 1, b: 1, a: 1}
+    textColor: {r: 0.9, g: 0.9, b: 0.9, a: 1}
+    instructionsColor: {r: 0.7, g: 0.7, b: 0.7, a: 1}
+    completedColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+    titleSize: 24
+    textSize: 17
+    padding: 12
+    lineSpacing: 4
+    font: {fileID: 12800000, guid: a7c28d25a73634c4986f4246d217332c, type: 3}
+    hideWhileMenuOpen: 1
+    hideDuringDialogue: 1
+    autoHideAfterSeconds: 0
+    fadeDuration: 0.35
+    flashOnUpdate: 1
+    flashColor: {r: 1, g: 0.9, b: 0.4, a: 1}
+    toggleAction: {fileID: 0}
+  journal:
+    enabled: 1
+    screenId: World
+    entryListName: EntryList
+    entryTitleName: EntryTitle
+    entryBodyName: EntryBody
+    selectingTracksQuest: 1
+    showTrackButton: 1
+    showCompleted: 1
+    showFailed: 1
+    groupByCategory: 0
+    trackedMarker: "\u25B6 "
+    emptyText: No quests yet.
+    objectivesHeading: Objectives
+    completedPrefix: '[x] '
+    pendingPrefix: '[ ] '
+  map:
+    publishMarkers: 0
+    trackedQuestOnly: 1

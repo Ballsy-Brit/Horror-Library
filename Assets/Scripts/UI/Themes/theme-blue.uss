@@ -1,0 +1,10 @@
+:root {
+    --color-bg: rgb(8, 10, 16);
+    --color-panel: rgb(18, 24, 36);
+    --color-panel-hover: rgb(28, 40, 60);
+    --color-border: rgb(40, 80, 130);
+    --color-text: rgb(225, 232, 240);
+    --color-text-dim: rgb(130, 145, 160);
+    --color-accent: rgb(50, 120, 200);
+    --color-accent-hover: rgb(80, 150, 230);
+}

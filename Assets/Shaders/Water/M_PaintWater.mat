@@ -1,0 +1,145 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: M_PaintWater
+  m_Shader: {fileID: 4800000, guid: 225e472cc54bd874fbc534c1676a4c72, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords:
+  - _ALBEDO_ON
+  - _ALBEDO_PAINT_ON
+  - _ALGAE_PAINT_ON
+  - _FOAM_ON
+  - _PATCHES_ON
+  - _REFLECTION_ON
+  - _WAVE_NORMAL_ON
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _AlbedoTex:
+        m_Texture: {fileID: 2800000, guid: 1219042cde6d6a242a04200ba6de8694, type: 3}
+        m_Scale: {x: 0.1, y: 0.1}
+        m_Offset: {x: 0, y: 0}
+    - _AlbedoWarpTex:
+        m_Texture: {fileID: 2800000, guid: f3f9dfba7b412dc418e8ac61d7ede0a0, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _AlgaeWarpTex:
+        m_Texture: {fileID: 2800000, guid: f3f9dfba7b412dc418e8ac61d7ede0a0, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _PatchNoiseTex:
+        m_Texture: {fileID: 2800000, guid: f3f9dfba7b412dc418e8ac61d7ede0a0, type: 3}
+        m_Scale: {x: 0.1, y: 0.1}
+        m_Offset: {x: 0, y: 0}
+    - _SkyCube:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _WaveNormalMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _AlbedoBlendCutoff: 0.45
+    - _AlbedoBlendScale: 0.25
+    - _AlbedoBlendSoftness: 0.2
+    - _AlbedoEnabled: 1
+    - _AlbedoHue: 0.15
+    - _AlbedoNoiseHue: 0
+    - _AlbedoNoiseValue: 0.5
+    - _AlbedoPaintChannel: 0
+    - _AlbedoPaintCutoff: 0.5
+    - _AlbedoPaintEnabled: 1
+    - _AlbedoPaintSoftness: 0.15
+    - _AlbedoPaintStrength: 1
+    - _AlbedoPaintWobble: 1
+    - _AlbedoReflectionEffect: 0.5
+    - _AlbedoSaturation: 0.5
+    - _AlbedoStrength: 0.208
+    - _AlbedoValue: 1
+    - _AlbedoWarpAmount: 0.5
+    - _AlgaeCutoff: 0.602
+    - _AlgaeEnabled: 1
+    - _AlgaePaintChannel: 1
+    - _AlgaePaintCutoff: 0.5
+    - _AlgaePaintEnabled: 1
+    - _AlgaePaintSoftness: 0.15
+    - _AlgaePaintStrength: 1
+    - _AlgaePaintWobble: 1
+    - _AlgaeReflectionEffect: 0.8
+    - _AlgaeScale: 0.5
+    - _AlgaeSoftness: 0.1
+    - _AlgaeStrength: 0.224
+    - _AlgaeWarpAmount: 0.5
+    - _DepthFade: 10
+    - _EdgeFadeWidth: 0.08
+    - _EnvReflectionStrength: 0.03
+    - _FoamContactStrength: 1
+    - _FoamDistance: 0.6
+    - _FoamDistortion: 0.62
+    - _FoamEdgeRejection: 1
+    - _FoamEdgeThreshold: 0.15
+    - _FoamEnabled: 1
+    - _FoamNoiseScale: 1.2
+    - _FoamSoftness: 0.5
+    - _FoamSpeed: 0.3
+    - _FoamStrokeWidth: 0.1
+    - _LargeNoiseScale: 1.89
+    - _LargeNoiseStrength: 0.06
+    - _PatchCoverage: 0.757
+    - _PatchReflectionSuppression: 0.5
+    - _PatchSoftness: 0.452
+    - _PatchWarp: 0.917
+    - _PatchesEnabled: 1
+    - _PlaneHeight: 0
+    - _ReflectDistance: 8
+    - _ReflectionDistortion: 2
+    - _ReflectionEnabled: 1
+    - _RippleFoamStrength: 0.8
+    - _RippleNormalStrength: 0.04
+    - _SSRSteps: 32
+    - _SSRThickness: 0.5
+    - _SkyReflectionStrength: 0.35
+    - _SmallNoiseScale: 2
+    - _SmallNoiseStrength: 0.09
+    - _WaveLayerBRotation: 35
+    - _WaveLayerBScale: 1.7
+    - _WaveLayerBStrength: 0.7
+    - _WaveNormalEnabled: 1
+    - _WaveNormalStrength: 0.3
+    m_Colors:
+    - _AlbedoScrollSpeed: {r: 1, g: 0, b: 0.02, a: 0}
+    - _AlbedoWarpSpeed: {r: 0.01, g: 0.008, b: 0, a: 0}
+    - _AlgaeColor: {r: 0.34999996, g: 0.54999995, b: 0.14999998, a: 1}
+    - _AlgaeSpeed: {r: 0.01, g: 0.08, b: 0.03, a: 0}
+    - _AlgaeWarpSpeed: {r: 0.012, g: -0.009, b: 0, a: 0}
+    - _DeepColor: {r: 0, g: 0.20754719, b: 0.20754719, a: 1}
+    - _FoamColor: {r: 0.31181023, g: 0.8584906, b: 0.6534855, a: 1}
+    - _FoamScrollSpeed: {r: 0.03, g: 0.02, b: 0, a: 0}
+    - _LargeNoiseSpeed: {r: 0.29, g: 0.35, b: 0, a: 0}
+    - _PatchSpeed: {r: 0.01, g: 0.006, b: 0, a: 0}
+    - _PatchTint: {r: 0.54999995, g: 0.78, b: 0.72, a: 1}
+    - _ShallowColor: {r: 0, g: 0.5283019, b: 0.36048838, a: 1}
+    - _SkyScrollSpeed: {r: 1, g: 1, b: 0.02, a: 0}
+    - _SkyTiling: {r: 1, g: 1, b: 0, a: 0}
+    - _SmallNoiseSpeed: {r: 0.18, g: 0.59, b: 0, a: 0}
+    - _WaveScrollA: {r: 0.03, g: 0.02, b: 0, a: 0}
+    - _WaveScrollB: {r: -0.02, g: 0.035, b: 0, a: 0}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

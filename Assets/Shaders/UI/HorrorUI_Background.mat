@@ -1,0 +1,68 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: HorrorUI_Background
+  m_Shader: {fileID: -6465566751694194690, guid: a62e7970ac7357d4ea45007f4f2a297e, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - unity_Lightmaps:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - unity_LightmapsInd:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - unity_ShadowMasks:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _AlphaMul: 1.5
+    - _Brightness: 1
+    - _Contrast: 218.2
+    - _FlickerSpeed: 11.49
+    - _FlickerStrength: 14.14
+    - _GrainSize: 2
+    - _GrainStrength: 0.93
+    - _GrimeScale: 189.06
+    - _GrimeStrength: 0.5
+    - _Intensity: 3.54
+    - _Posterize: 24
+    - _PulseSpeed: 0.62
+    - _PulseStrength: 0.35
+    - _RollSpeed: 9.82
+    - _RollStrength: 0.1
+    - _Saturation: 55.71
+    - _ScanScroll: 0.15
+    - _ScanSpacing: 3
+    - _ScanStrength: 0.12
+    - _StutterChance: 0.01
+    - _TintStrength: 0.35
+    - _VignetteRadius: 0.04
+    - _VignetteSoftness: 1.65
+    - _VignetteStrength: 1.23
+    m_Colors:
+    - _Tint: {r: 0.3962264, g: 0.29577598, b: 0.11400853, a: 1}
+    - _VignetteColor: {r: 0.0754717, g: 0.013883946, b: 0.013883946, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

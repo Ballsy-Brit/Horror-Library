@@ -1,0 +1,63 @@
+/* GENERATED from the UI Style asset. Do not edit: change the asset instead. */
+:root, .container, .screen-root, .hud-root, .popup-center, .gameover-root, .loading-screen {
+    --color-bg: rgb(0, 0, 0);
+    --color-panel: rgba(0, 0, 0, 0.621);
+    --color-border: rgb(115, 32, 15);
+    --color-text: rgb(226, 218, 210);
+    --color-text-dim: rgb(130, 122, 117);
+    --color-accent: rgb(215, 32, 44);
+    --color-accent-hover: rgb(244, 55, 63);
+    --color-button: rgb(22, 19, 21);
+    --color-button-hover: rgb(60, 20, 24);
+    --color-panel-hover: rgb(60, 20, 24);
+    --color-title: rgb(215, 32, 44);
+    --overlay-color: rgba(0, 0, 0, 0.621);
+    --title-size: 70px;
+    --hint-size: 8px;
+    --main-width: 600px;
+    --pause-width: 420px;
+    --settings-width: 680px;
+    --world-width: 80%;
+    --world-height: 80%;
+    --main-max-width: 67%;
+    --pause-max-width: 70%;
+    --settings-max-width: 100%;
+    --confirm-width: 600px;
+    --panel-padding: 24px;
+    --tab-height: 38px;
+    --button-size: 20px;
+    --button-height: 44px;
+    --button-pad-h: 14px;
+    --button-pad-v: 3px;
+    --button-gap: 27px;
+    --button-letter: 8px;
+    --button-border: 1px;
+    --button-bar: 5px;
+    --button-radius: 0px;
+    --tab-text-size: 20px;
+    --journal-list-width: 460px;
+    --inventory-info-width: 340px;
+    --slot-size: 128px;
+    --slot-spacing: 10px;
+    --item-preview-height: 260px;
+    --map-min-height: 240px;
+    --settings-label-width: 165px;
+    --settings-content-min-height: 350px;
+}
+
+.container .menu-panel.main-panel {
+    height: 700px;
+}
+
+.container .menu-panel .button.button--close, .container .panel-large .button.button--close {
+    width: 220px;
+    align-self: center;
+    height: 44px;
+    min-height: 44px;
+}
+
+.in-menu-scene .container {
+    align-items: center;
+    justify-content: center;
+    padding: 4% 8%;
+}
