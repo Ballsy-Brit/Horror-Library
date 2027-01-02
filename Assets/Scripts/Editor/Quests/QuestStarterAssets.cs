@@ -7,13 +7,13 @@ namespace MyGame.Quests.EditorTools
 {
     /// <summary>
     /// One click = a working quest setup: Presentation Settings + the cards it needs, already wired together.
-    /// Menu: Tools > Practice3D > Quests > Create Starter Assets.  Existing assets are never overwritten.
+    /// Menu: Tools > Quests > Create Starter Assets.  Existing assets are never overwritten.
     /// </summary>
     public static class QuestStarterAssets
     {
         const string Folder = "Assets/QuestSystemStarter";
 
-        [MenuItem("Tools/Practice3D/Quests/Create Starter Assets")]
+        [MenuItem("Tools/Quests/Create Starter Assets")]
         public static void Create()
         {
             if (!AssetDatabase.IsValidFolder(Folder)) AssetDatabase.CreateFolder("Assets", "QuestSystemStarter");

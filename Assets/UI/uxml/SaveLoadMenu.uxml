@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+  <ui:Style src="menu.uss" />
+  <ui:Style src="saveload.uss" />
+  <ui:VisualElement name="Container" class="container container--overlay">
+    <ui:VisualElement name="Panel" class="menu-panel saveload-panel">
+      <!-- Title text is set by SaveSlotsView (SAVE GAME / LOAD GAME). -->
+      <ui:Label name="Title" text="LOAD GAME" class="title" />
+      <ui:VisualElement name="Divider" class="divider" />
+      <!-- Slot rows are created in code (SaveSlotsView) from SaveConfig: 1 autosave + N manual slots. -->
+      <ui:ScrollView name="SlotList" class="slot-list" />
+      <ui:Label name="Status" text="" class="hint save-status" />
+      <ui:VisualElement name="Divider2" class="divider" />
+      <ui:Button name="BackButton" text="BACK" class="button button--default" focusable="true" />
+    </ui:VisualElement>
+  </ui:VisualElement>
+</ui:UXML>

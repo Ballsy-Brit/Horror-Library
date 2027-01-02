@@ -29,7 +29,7 @@ namespace MyGame.World.EditorTools
         float rotationTolerance = 0.5f;        // degrees away from 90° multiples that triggers a warning
 
         [MenuItem("Tools/Continuous Collider Builder")]
-        static void Open() => GetWindow<ContinuousColliderBuilder>("Collider Builder");
+        static void Open() => GetWindow<ContinuousColliderBuilder>(MyGame.UI.ProjectInfo.Title("Collider Builder"));
 
         void OnGUI()
         {

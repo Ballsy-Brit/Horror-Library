@@ -37,32 +37,32 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _AlphaMul: 0.74
-    - _Brightness: 1.62
-    - _Contrast: 1.32
-    - _FlickerSpeed: 2.52
-    - _FlickerStrength: 3.84
-    - _GrainSize: 1.92
-    - _GrainStrength: 2.22
-    - _GrimeScale: 1.85
-    - _GrimeStrength: 1.36
-    - _Intensity: -3.28
-    - _Posterize: 1.75
-    - _PulseSpeed: 2.76
-    - _PulseStrength: 3.06
-    - _RollSpeed: 2.58
-    - _RollStrength: 1.71
-    - _Saturation: 3.51
-    - _ScanScroll: 1.89
-    - _ScanSpacing: 3.18
-    - _ScanStrength: 4.16
-    - _StutterChance: 2.88
-    - _TintStrength: 3.41
-    - _VignetteRadius: 1.59
-    - _VignetteSoftness: 2.07
-    - _VignetteStrength: 2.65
+    - _AlphaMul: 1
+    - _Brightness: 1
+    - _Contrast: 1.1
+    - _FlickerSpeed: 6
+    - _FlickerStrength: 0.1
+    - _GrainSize: 2
+    - _GrainStrength: 0.06
+    - _GrimeScale: 180
+    - _GrimeStrength: 0.15
+    - _Intensity: 1
+    - _Posterize: 0
+    - _PulseSpeed: 0.9
+    - _PulseStrength: 0
+    - _RollSpeed: 0.07
+    - _RollStrength: 0.05
+    - _Saturation: 0.7
+    - _ScanScroll: 0.15
+    - _ScanSpacing: 3
+    - _ScanStrength: 0.1
+    - _StutterChance: 0.02
+    - _TintStrength: 0.2
+    - _VignetteRadius: 0.55
+    - _VignetteSoftness: 0.6
+    - _VignetteStrength: 0
     m_Colors:
-    - _Tint: {r: 1, g: 0, b: 0, a: 1}
-    - _VignetteColor: {r: 0.6509434, g: 0.26099145, b: 0.26099145, a: 1}
+    - _Tint: {r: 0.78, g: 0.7, b: 0.55, a: 1}
+    - _VignetteColor: {r: 0.12, g: 0.01, b: 0.01, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

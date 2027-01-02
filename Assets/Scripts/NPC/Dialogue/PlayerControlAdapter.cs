@@ -31,6 +31,7 @@ namespace MyGame.NPC
     public class PlayerControlAdapter : MonoBehaviour, IPlayerControlLockable
     {
         private PlayerController playerController;
+        private System.IDisposable controlBlock;
         private bool isLocked = false;
         private bool waitingForCameraReturn = false;
         private bool subscribedToDialogueEvents = false;
@@ -61,6 +62,7 @@ namespace MyGame.NPC
             }
 
             UnsubscribeFromDialogueEvents();
+            UnlockPlayerControl(); // never leave a block behind
         }
 
         private void TrySubscribeToDialogueEvents()
@@ -125,7 +127,8 @@ namespace MyGame.NPC
 
             if (playerController != null)
             {
-                playerController.enabled = false;
+                controlBlock = playerController.Permissions.Block(PlayerCapability.All, "Dialogue");
+                GetComponent<PlayerCamera>()?.ResetLookState();
             }
         }
 
@@ -136,7 +139,8 @@ namespace MyGame.NPC
 
             if (playerController != null)
             {
-                playerController.enabled = true;
+                controlBlock?.Dispose();
+                controlBlock = null;
             }
         }
 

@@ -1,0 +1,20 @@
+{
+  "name": "MyGame.UI.Editor",
+  "rootNamespace": "MyGame.UI.EditorTools",
+  "references": [
+    "MyGame.UI.Runtime",
+    "GUID:75469ad4d38634e559750d17036d5f7c",
+    "GUID:2bafac87e7f4b9b418d9448d22329d39"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": false,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

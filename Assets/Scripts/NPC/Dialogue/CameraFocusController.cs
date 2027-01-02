@@ -139,6 +139,7 @@ namespace MyGame.NPC
             }
 
             SetFrozen(true);
+            GetComponentInParent<MyGame.Player.PlayerCamera>()?.SetFocusing(true);
             isFocusing = true;
 
             if (focusRoutine != null) StopCoroutine(focusRoutine);
@@ -174,6 +175,7 @@ namespace MyGame.NPC
             focusRoutine = StartCoroutine(RotateTo(originalRotation, transitionDuration, () =>
             {
                 SetFrozen(false);
+                GetComponentInParent<MyGame.Player.PlayerCamera>()?.SetFocusing(false);
                 isFocusing = false;
                 OnFocusReturned?.Invoke();
             }));

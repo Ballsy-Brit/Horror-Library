@@ -453,7 +453,7 @@ namespace MyGame.LevelTools.EditorTools
         Vector2 scroll;
 
         [MenuItem("Tools/Level Tools")]
-        static void Open() => GetWindow<LevelToolsWindow>("Level Tools");
+        static void Open() => GetWindow<LevelToolsWindow>(MyGame.UI.ProjectInfo.Title("Level Tools"));
 
         void OnGUI()
         {

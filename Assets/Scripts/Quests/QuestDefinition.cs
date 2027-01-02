@@ -11,7 +11,7 @@ namespace MyGame.Quests
     public enum ObjectiveOrder { Parallel, Sequential }
     public enum TrackOnAccept { IfNothingTracked, Always, Never }
 
-    [CreateAssetMenu(fileName = "Quest_New", menuName = "Practice3D/Quests/Quest Definition")]
+    [CreateAssetMenu(fileName = "Quest_New", menuName = "Game/Quests/Quest Definition")]
     public class QuestDefinition : ScriptableObject
     {
         [Header("Identity")]

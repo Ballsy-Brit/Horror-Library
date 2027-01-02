@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+  <ui:Style src="screens.uss" />
+  <ui:VisualElement name="PopupRoot" class="popup-center" picking-mode="Ignore">
+    <ui:Label name="PickupIcon" text="🔑" picking-mode="Ignore" style="font-size:48px; color:rgb(220,50,50); -unity-text-align:middle-center;" />
+    <ui:Label name="PickupText" text="Picked up: Item" picking-mode="Ignore" style="margin-top:12px; -unity-text-align:middle-center;" />
+  </ui:VisualElement>
+</ui:UXML>

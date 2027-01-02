@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+  <ui:Style src="screens.uss" />
+  <ui:VisualElement name="HUDRoot" class="hud-root" picking-mode="Ignore">
+    <ui:VisualElement class="hud-box" picking-mode="Ignore">
+      <ui:Label name="HudKeyIcon" text="Key: 1" picking-mode="Ignore" />
+      <ui:Label name="HudObjective" text="Objective: Find a way to the west wing" picking-mode="Ignore" style="white-space:normal;" />
+    </ui:VisualElement>
+  </ui:VisualElement>
+</ui:UXML>

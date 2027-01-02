@@ -354,6 +354,10 @@ namespace MyGame.AI
 
             if (player != null)
             {
+                // Also stops interaction and equipment. Never released: the scene reloads.
+                var controls = player.GetComponentInChildren<MyGame.Player.PlayerController>();
+                if (controls != null) controls.Permissions.Block(MyGame.Player.PlayerCapability.All, "Death");
+
                 foreach (MonoBehaviour mb in player.GetComponentsInChildren<MonoBehaviour>())
                 {
                     foreach (string kw in freezeKeywords)

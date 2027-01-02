@@ -1,0 +1,433 @@
+/* Styles for HUD, Pickup popup, Loading, Game Over and the stand-alone Inventory / Journal / Map screens.
+   The World screen also uses .panel-large, .inventory-grid, .item-slot, .sub-panel from here (it imports both USS files).
+   Colours use var(--color-*, fallback) so the themes work. */
+
+.screen-root {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  left: 0; right: 0; top: 0; bottom: 0;
+}
+
+.title {
+  color: var(--color-accent, rgb(215, 32, 44));
+  -unity-font-style: bold;
+  letter-spacing: 5px;
+  -unity-text-align: middle-center;
+}
+
+/* ---------- HUD (never blocks the mouse: picking-mode is Ignore in the UXML) ---------- */
+
+.hud-root {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  width: 260px;
+}
+
+.hud-box {
+  background-color: rgba(0,0,0,0.45);
+  border-width: 1px;
+  border-color: var(--color-border, rgba(200,30,30,0.35));
+  padding: 8px;
+  color: var(--color-text, rgb(226, 218, 210));
+}
+
+/* ---------- big panels ---------- */
+
+.inventory-root, .journal-root, .map-root {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  padding: 6% 8%;
+  background-color: rgba(0,0,0,0.85);
+}
+
+.panel-large {
+  width: 860px;
+  max-width: 92%;
+  background-color: var(--color-panel, rgba(10,10,12,0.95));
+  border-width: 1px;
+  border-color: var(--color-border, rgba(150,20,20,0.8));
+  color: var(--color-text, rgb(226, 218, 210));
+  padding: 18px;
+}
+
+.sub-panel {
+  background-color: rgba(8,8,10,0.9);
+  border-width: 1px;
+  border-color: var(--color-border, rgba(120,20,20,0.6));
+  padding: 8px;
+}
+
+.sub-panel--side {
+  width: var(--journal-list-width, 280px);
+  flex-shrink: 0;
+  margin-right: 12px;
+  overflow: hidden;
+}
+
+.sub-panel--wide {
+  width: 320px;
+  margin-right: 12px;
+}
+
+.sub-panel--fill {
+  flex-grow: 1;
+  flex-shrink: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.row {
+  flex-direction: row;
+}
+
+.inventory-grid {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  align-content: flex-start;
+}
+
+.inv-count {
+  color: var(--color-text-dim, rgb(130, 122, 117));
+  margin: 0 0 8px 4px;
+}
+
+/* slots are Buttons created by InventoryMenuView */
+.item-slot {
+  width: var(--slot-size, 84px);
+  height: var(--slot-size, 84px);
+  margin: var(--slot-spacing, 5px);
+  padding: 0;
+  border-width: 1px;
+  border-color: var(--color-border, rgba(120,20,20,0.5));
+  background-color: rgba(15,15,15,0.8);
+  -unity-text-align: middle-center;
+}
+
+.item-slot:hover,
+.item-slot:active,
+.item-slot:focus {
+  background-color: rgba(30, 24, 24, 0.9);
+  border-color: var(--color-accent-hover, rgb(244, 55, 63));
+}
+
+.item-slot--empty {
+  background-color: rgba(8, 8, 8, 0.5);
+  border-color: rgba(120, 120, 120, 0.25);
+}
+
+.item-slot--selected {
+  border-width: 2px;
+  border-color: var(--color-accent-hover, rgb(244, 55, 63));
+}
+
+.item-slot__icon {
+  position: absolute;
+  left: 8px; right: 8px; top: 8px; bottom: 8px;
+}
+
+.item-slot__fallback {
+  position: absolute;
+  left: 0; right: 0; top: 0; bottom: 0;
+  color: var(--color-text, rgb(226, 218, 210));
+  font-size: 22px;
+  -unity-font-style: bold;
+  -unity-text-align: middle-center;
+}
+
+.item-slot__badge {
+  position: absolute;
+  right: 4px;
+  bottom: 2px;
+  color: var(--color-text, rgb(226, 218, 210));
+  font-size: 13px;
+  -unity-font-style: bold;
+}
+
+.inventory-info {
+  width: var(--inventory-info-width, 340px);
+  flex-shrink: 0;
+  margin-left: 12px;
+}
+
+.item-preview {
+  width: 100%;
+  height: var(--item-preview-height, 260px);
+  background-color: rgba(0, 0, 0, 0.35);
+  margin-bottom: 10px;
+}
+
+.item-info-title {
+  -unity-text-align: upper-left;
+  letter-spacing: 2px;
+  font-size: 20px;
+}
+
+.item-info-type {
+  color: var(--color-text-dim, rgb(130, 122, 117));
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+.item-info-body {
+  white-space: normal;
+  color: var(--color-text, rgb(226, 218, 210));
+}
+
+/* ---------- popup ---------- */
+
+.popup-center {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  margin-left: -210px;
+  margin-top: -120px;
+  background-color: rgba(5,5,6,0.96);
+  padding: 24px;
+  border-width: 1px;
+  border-color: var(--color-accent, rgba(200,20,20,0.85));
+  width: 420px;
+  -unity-text-align: middle-center;
+  color: var(--color-text, rgb(226, 218, 210));
+}
+
+/* ---------- loading / game over ---------- */
+
+.loading-screen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(0,0,0,0.98);
+}
+
+.loading-bar {
+  width: 240px;
+  height: 8px;
+  margin-top: 12px;
+  background-color: rgba(80,20,20,0.25);
+}
+
+.loading-bar__fill {
+  width: 0%;
+  height: 100%;
+  background-color: var(--color-accent, rgb(220,50,50));
+}
+
+.gameover-root {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(0,0,0,0.98);
+}
+
+.gameover-panel {
+  min-width: 320px;
+  padding: 24px;
+  border-width: 1px;
+  border-color: var(--color-accent, rgba(200,30,30,0.9));
+  background-color: var(--color-panel, rgba(10,10,12,0.96));
+  align-items: stretch;
+}
+
+.gameover-title {
+  font-size: 48px;
+  margin-bottom: 18px;
+}
+
+/* ---------- buttons on these screens (menu.uss only styles buttons inside .menu-panel) ---------- */
+
+.gameover-panel .button,
+.panel-large .button {
+  min-height: var(--button-height, 44px);
+  margin-top: var(--button-gap, 6px);
+  margin-bottom: var(--button-gap, 6px);
+  padding-top: var(--button-pad-v, 0px);
+  padding-bottom: var(--button-pad-v, 0px);
+  padding-left: var(--button-pad-h, 14px);
+  padding-right: var(--button-pad-h, 14px);
+  color: var(--color-text, rgb(226, 218, 210));
+  font-size: var(--button-size, 16px);
+  letter-spacing: var(--button-letter, 1.6px);
+  -unity-font-style: bold;
+  -unity-text-align: middle-center;
+  background-color: var(--color-button, var(--color-panel, rgba(22, 19, 21, 0.9)));
+  border-width: var(--button-border, 1px);
+  border-color: var(--color-border, rgba(188, 30, 42, 0.45));
+  border-left-width: var(--button-bar, 5px);
+  border-left-color: var(--color-accent, rgba(188, 30, 42, 0.78));
+  border-top-left-radius: var(--button-radius, 0px);
+  border-top-right-radius: var(--button-radius, 0px);
+  border-bottom-left-radius: var(--button-radius, 0px);
+  border-bottom-right-radius: var(--button-radius, 0px);
+}
+
+.gameover-panel .button:hover,
+.gameover-panel .button:focus,
+.panel-large .button:hover,
+.panel-large .button:focus {
+  background-color: var(--color-button-hover, var(--color-panel-hover, rgba(60, 20, 24, 0.95)));
+  border-color: var(--color-accent-hover, rgb(244, 55, 63));
+}
+
+.gameover-panel .button--danger,
+.panel-large .button--danger {
+  border-left-color: var(--color-accent, rgba(158, 22, 28, 0.95));
+}
+
+/* ---------- map (filled at runtime by MapMenuView into World > MapArea) ---------- */
+
+.map-panel {
+  flex-direction: column;
+}
+
+.map-area {
+  flex-grow: 1;
+  flex-shrink: 1;
+  min-height: var(--map-min-height, 240px);
+  position: relative;
+  overflow: hidden;
+  padding: 0;
+  background-color: rgba(0, 0, 0, 0.55);
+}
+
+.map-canvas {
+  position: absolute;
+  overflow: hidden;
+}
+
+.map-background,
+.map-section,
+.map-fog {
+  position: absolute;
+}
+
+.map-marker {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  align-items: center;
+  justify-content: center;
+}
+
+.map-marker__glyph {
+  color: var(--color-accent-hover, rgb(244, 55, 63));
+  font-size: 24px;
+  -unity-font-style: bold;
+  -unity-text-align: middle-center;
+}
+
+.map-player {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-top-left-radius: 7px;
+  border-top-right-radius: 7px;
+  border-bottom-left-radius: 7px;
+  border-bottom-right-radius: 7px;
+  background-color: var(--color-accent-hover, rgb(244, 55, 63));
+  border-width: 2px;
+  border-color: rgb(255, 255, 255);
+}
+
+/* bottom bar under the map: legend on the left, zoom controls on the right */
+.map-info-bar {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 8px;
+  padding: 6px 10px;
+}
+
+.map-legend {
+  flex-direction: row;
+  flex-wrap: wrap;
+  flex-grow: 1;
+  flex-shrink: 1;
+  align-items: center;
+}
+
+.map-legend-title {
+  color: var(--color-accent, rgb(215, 32, 44));
+  -unity-font-style: bold;
+  margin-right: 18px;
+}
+
+.map-legend-line {
+  color: var(--color-text, rgb(226, 218, 210));
+  font-size: 13px;
+  white-space: normal;
+  margin-right: 18px;
+}
+
+.map-controls {
+  flex-direction: row;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.map-hint {
+  color: var(--color-text-dim, rgb(130, 122, 117));
+  font-size: 12px;
+  margin-right: 10px;
+}
+
+.menu-panel .map-btn {
+  min-height: 32px;
+  min-width: 40px;
+  margin: 0 0 0 6px;
+  padding: 0 10px;
+  font-size: 15px;
+  width: auto;
+  align-self: auto;
+  -unity-text-align: middle-center;
+}
+
+/* ---------- journal (World > Journal): long entry titles / descriptions wrap and scroll instead of overflowing ---------- */
+
+.entry-scroll {
+  flex-grow: 1;
+  flex-shrink: 1;
+  min-height: 0;
+}
+
+#EntryList {
+  width: 100%;
+}
+
+#EntryList > * {
+  max-width: 100%;
+  overflow: hidden;
+  white-space: normal;
+  -unity-text-align: upper-left;
+}
+
+#EntryList > .button {
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+
+#EntryTitle,
+#EntryBody {
+  white-space: normal;
+}
+
+.entry-scroll .unity-base-slider__tracker {
+  background-color: var(--color-border, rgba(120, 20, 20, 0.45));
+}
+
+.entry-scroll .unity-base-slider__dragger {
+  background-color: var(--color-accent, rgb(215, 32, 44));
+  border-color: transparent;
+}
+
+/* compact footer button, same as menu.uss (this file styles buttons inside .panel-large) */
+.panel-large .button.button--close {
+  flex-shrink: 0;
+  align-self: center;
+  width: 220px;
+  -unity-text-align: middle-center;
+}

@@ -400,9 +400,9 @@ namespace MyGame.UI.EditorTools
         void DrawScreenText(HashSet<string> used)
         {
             used.Add("screenText");
-            bool open = EditorPrefs.GetBool("Practice3D.UI.Foldout.style.screentext", false);
+            bool open = EditorPrefs.GetBool("MyGame.UI.Foldout.style.screentext", false);
             bool now = EditorGUILayout.Foldout(open, "12. Text of any other screen (advanced list)", true);
-            if (now != open) EditorPrefs.SetBool("Practice3D.UI.Foldout.style.screentext", now);
+            if (now != open) EditorPrefs.SetBool("MyGame.UI.Foldout.style.screentext", now);
             if (!now) return;
 
             EditorGUILayout.HelpBox("One entry per screen. Empty text / Default / UseGlobal = follow the global text settings. " +
@@ -435,9 +435,9 @@ namespace MyGame.UI.EditorTools
         void DrawShaders(HashSet<string> used)
         {
             used.UnionWith(new[] { "panelMaterial", "buttonMaterial", "titleMaterial", "menuBackgroundMaterial", "shaderBindings" });
-            bool open = EditorPrefs.GetBool("Practice3D.UI.Foldout.style.shaders", false);
+            bool open = EditorPrefs.GetBool("MyGame.UI.Foldout.style.shaders", false);
             bool now = EditorGUILayout.Foldout(open, "Shaders (UI Shader Graph materials)", true);
-            if (now != open) EditorPrefs.SetBool("Practice3D.UI.Foldout.style.shaders", now);
+            if (now != open) EditorPrefs.SetBool("MyGame.UI.Foldout.style.shaders", now);
             if (now)
             {
                 EditorGUILayout.HelpBox(UIStyleSettings.ShaderTipText, MessageType.Info);

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+  <ui:Style src="menu.uss" />
+  <ui:VisualElement name="Container" class="container container--overlay pause-container">
+    <ui:VisualElement name="Panel" class="menu-panel pause-panel">
+      <ui:Label name="Title" text="—  PAUSED  —" class="title pause-title" />
+      <ui:VisualElement name="Divider" class="divider" />
+      <ui:Button name="ResumeButton" text="RESUME" class="button button--default" focusable="true" tab-index="1" />
+      <ui:Button name="LoadGameButton" text="LOAD GAME" class="button" focusable="true" tab-index="2" />
+      <ui:Button name="SettingsButton" text="SETTINGS" class="button" focusable="true" tab-index="3" />
+      <ui:Button name="ExitToMainButton" text="QUIT TO MAIN MENU" class="button button--danger" focusable="true" tab-index="4" />
+      <ui:Button name="QuitToDesktopButton" text="QUIT TO DESKTOP" class="button button--danger" focusable="true" tab-index="5" />
+      <ui:Label name="Hint" text="Esc resumes" class="hint" />
+    </ui:VisualElement>
+  </ui:VisualElement>
+</ui:UXML>

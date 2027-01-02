@@ -128,7 +128,7 @@ namespace MyGame.Quests
     /// Every presentation option in one asset, so you can try different looks without touching code.
     /// Assign it to the QuestManager. Leave empty to use the defaults.
     /// </summary>
-    [CreateAssetMenu(fileName = "QuestPresentation", menuName = "Practice3D/Quests/Presentation Settings", order = 1)]
+    [CreateAssetMenu(fileName = "QuestPresentation", menuName = "Game/Quests/Presentation Settings", order = 1)]
     public class QuestPresentationSettings : ScriptableObject
     {
         [Tooltip("Optional. Empty = the PanelSettings from the UIConfig.")]

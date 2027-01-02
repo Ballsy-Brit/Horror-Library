@@ -18,6 +18,37 @@ namespace MyGame.Interaction
 
         private Camera mainCamera;
         private PlayerInventory inventory;
+        private PlayerController controller; // optional
+
+        [Tooltip("If Prompt Text is empty, make a simple prompt while playing.")]
+        [SerializeField] private bool createPromptAutomatically = true;
+        private GameObject ownedPrompt;
+
+        private void Start()
+        {
+            if (promptText != null || !createPromptAutomatically) return;
+
+            // A separate root object, so it never gets in the way of selecting the player.
+            ownedPrompt = new GameObject("Interaction Prompt", typeof(Canvas), typeof(UnityEngine.UI.CanvasScaler));
+            ownedPrompt.GetComponent<Canvas>().renderMode = RenderMode.ScreenSpaceOverlay;
+            var scaler = ownedPrompt.GetComponent<UnityEngine.UI.CanvasScaler>();
+            scaler.uiScaleMode = UnityEngine.UI.CanvasScaler.ScaleMode.ScaleWithScreenSize;
+            scaler.referenceResolution = new Vector2(1920f, 1080f);
+
+            promptText = new GameObject("Text", typeof(RectTransform)).AddComponent<TextMeshProUGUI>();
+            promptText.transform.SetParent(ownedPrompt.transform, false);
+            promptText.alignment = TextAlignmentOptions.Center;
+            promptText.fontSize = 32f;
+            promptText.rectTransform.sizeDelta = new Vector2(800f, 60f);
+            promptText.rectTransform.anchoredPosition = new Vector2(0f, -160f);
+            promptText.gameObject.SetActive(false);
+        }
+
+        [Tooltip("Optional. Overrides the range and layer above.")]
+        [SerializeField] private InteractionProfile profile;
+
+        private float Range => profile != null ? profile.interactRange : interactRange;
+        private LayerMask Layers => profile != null ? profile.interactableLayer : interactableLayer;
 
         // Abstracted interaction action for the new Input System
         private InputAction interactAction;
@@ -28,6 +59,7 @@ namespace MyGame.Interaction
         private void Awake()
         {
             inventory = GetComponent<PlayerInventory>();
+            controller = GetComponent<PlayerController>();
             mainCamera = Camera.main;
 
             // Matching your PlayerController style of code-based InputAction setup
@@ -49,6 +81,7 @@ namespace MyGame.Interaction
 
         private void OnDestroy()
         {
+            if (ownedPrompt != null) Destroy(ownedPrompt);
             interactAction?.Dispose();
         }
 
@@ -56,6 +89,15 @@ namespace MyGame.Interaction
         {
             if (PauseManager.Instance != null && PauseManager.Instance.IsPaused)
             {
+                return;
+            }
+
+            if (controller != null && !controller.Permissions.Can(PlayerCapability.Interact))
+            {
+                // Forget the target so the prompt comes back cleanly afterwards.
+                currentCollider = null;
+                SetCurrentTarget(null);
+                if (promptText != null && promptText.gameObject.activeSelf) promptText.gameObject.SetActive(false);
                 return;
             }
 
@@ -118,7 +160,7 @@ namespace MyGame.Interaction
 
             Ray ray = new Ray(mainCamera.transform.position, mainCamera.transform.forward);
 
-            if (Physics.Raycast(ray, out RaycastHit hit, interactRange, interactableLayer))
+            if (Physics.Raycast(ray, out RaycastHit hit, Range, Layers))
             {
                 if (hit.collider != currentCollider)
                 {

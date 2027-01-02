@@ -84,7 +84,7 @@ namespace MyGame.Quests
     /// Any number of text layers, each with its own style, timing, transition and movement, plus music/sfx.
     /// Text can contain tokens: {quest.title} {quest.description} {quest.instructions} {objective}.
     /// </summary>
-    [CreateAssetMenu(fileName = "TitleCard_New", menuName = "Practice3D/Quests/Title Card", order = 0)]
+    [CreateAssetMenu(fileName = "TitleCard_New", menuName = "Game/Quests/Title Card", order = 0)]
     public class TitleCard : ScriptableObject
     {
         [Header("Layers")]

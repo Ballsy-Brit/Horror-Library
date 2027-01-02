@@ -16,7 +16,7 @@ namespace MyGame.AI.EditorTools
         public static void OpenWindow()
         {
             var window = GetWindow<BlackboardDebuggerWindow>();
-            window.titleContent = new GUIContent("Blackboard Debugger");
+            window.titleContent = new GUIContent(MyGame.UI.ProjectInfo.Title("Blackboard Debugger"));
             window.Show();
         }
 

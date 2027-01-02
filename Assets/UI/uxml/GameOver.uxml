@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+  <ui:Style src="screens.uss" />
+  <ui:VisualElement class="gameover-root screen-root">
+    <ui:VisualElement class="gameover-panel">
+      <ui:Label text="GAME OVER" class="title gameover-title" />
+      <ui:Button name="RetryButton" text="RETRY" class="button button--default" focusable="true" tab-index="1" />
+      <ui:Button name="MainMenuButton" text="MAIN MENU" class="button button--danger" focusable="true" tab-index="2" />
+    </ui:VisualElement>
+  </ui:VisualElement>
+</ui:UXML>

@@ -5,9 +5,9 @@ namespace MyGame.Player
 {
     /// <summary>
     /// One asset per inventory item (keys, tools, notes...). NOT for one-time pickups such as maps or stat upgrades.
-    /// Create via: Create > Practice3D > Item Data.
+    /// Create via: Create > Game > Item Data.
     /// </summary>
-    [CreateAssetMenu(fileName = "Item", menuName = "Practice3D/Item Data")]
+    [CreateAssetMenu(fileName = "Item", menuName = "Game/Item Data")]
     public class ItemData : ScriptableObject
     {
         [Header("Identity")]

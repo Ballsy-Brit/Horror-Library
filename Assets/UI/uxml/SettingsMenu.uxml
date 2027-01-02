@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+  <ui:Style src="menu.uss" />
+  <ui:VisualElement name="Container" class="container container--overlay">
+    <ui:VisualElement name="Panel" class="menu-panel settings-panel">
+      <ui:Label name="Title" text="SETTINGS" class="title" />
+      <ui:Label name="Subtitle" text="Video, audio and gameplay" class="subtitle" />
+      <ui:VisualElement name="Divider" class="divider" />
+
+      <!-- Tabs: index 0 Video, 1 Audio, 2 Gameplay. Wired by the UIConfig 'Tabs' list. -->
+      <ui:VisualElement name="Tabs" class="tab-row">
+        <ui:Button name="TabVideoButton" text="VIDEO" class="button tab" focusable="true" />
+        <ui:Button name="TabAudioButton" text="AUDIO" class="button tab" focusable="true" />
+        <ui:Button name="TabGameplayButton" text="GAMEPLAY" class="button tab" focusable="true" />
+      </ui:VisualElement>
+
+      <ui:VisualElement name="VideoPanel" class="tab-panel">
+        <ui:Toggle name="FullscreenToggle" label="Fullscreen" class="setting-row" />
+        <ui:DropdownField name="QualityDropdown" label="Quality" class="setting-row" />
+        <ui:DropdownField name="ResolutionDropdown" label="Resolution" class="setting-row" />
+      </ui:VisualElement>
+
+      <ui:VisualElement name="AudioPanel" class="tab-panel" style="display:none;">
+        <ui:SliderInt name="MasterVolumeSlider" label="Master Volume" low-value="0" high-value="100" value="100" show-input-field="true" class="setting-row" />
+        <ui:SliderInt name="MusicVolumeSlider" label="Music Volume" low-value="0" high-value="100" value="100" show-input-field="true" class="setting-row" />
+        <ui:SliderInt name="SfxVolumeSlider" label="SFX Volume" low-value="0" high-value="100" value="100" show-input-field="true" class="setting-row" />
+      </ui:VisualElement>
+
+      <ui:VisualElement name="GameplayPanel" class="tab-panel" style="display:none;">
+        <ui:SliderInt name="MouseSensitivitySlider" label="Mouse Sensitivity" low-value="1" high-value="10" value="1" show-input-field="true" class="setting-row" />
+        <ui:Toggle name="InvertYToggle" label="Invert Y Axis" class="setting-row" />
+      </ui:VisualElement>
+
+      <ui:VisualElement name="Divider2" class="divider" style="margin-top:12px;" />
+      <ui:Button name="BackButton" text="BACK" class="button button--default" focusable="true" />
+    </ui:VisualElement>
+  </ui:VisualElement>
+</ui:UXML>

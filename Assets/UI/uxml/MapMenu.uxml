@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+  <ui:Style src="screens.uss" />
+  <ui:VisualElement name="Container" class="container map-root screen-root">
+	<ui:VisualElement class="panel-large">
+	  <ui:Label text="MAP" class="title" />
+	  <ui:VisualElement style="margin-top:12px; display:flex; flex-direction:row; gap:12px;">
+		<ui:VisualElement style="width:360px; background-color:rgba(12,12,14,0.9); padding:8px; border-width:1px; border-color:rgba(120,20,20,0.6);">
+		  <ui:Label text="Map Legend" />
+		  <ui:VisualElement name="Legend" />
+		</ui:VisualElement>
+		<ui:VisualElement name="MapArea" style="flex:1; background-color:rgba(8,8,10,0.9); padding:8px; border-width:1px; border-color:rgba(120,20,20,0.6);">
+		  <ui:Label text="(Map preview)" />
+		</ui:VisualElement>
+	  </ui:VisualElement>
+	  <ui:Button name="CloseMapButton" text="Close" class="button button--default" style="margin-top:12px;" />
+	</ui:VisualElement>
+  </ui:VisualElement>
+</ui:UXML>

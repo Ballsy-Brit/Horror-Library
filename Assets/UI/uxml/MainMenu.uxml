@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+  <ui:Style src="menu.uss" />
+  <ui:VisualElement name="Container" class="container main-container">
+    <ui:VisualElement name="Panel" class="menu-panel main-panel">
+      <ui:Label name="Title" text="THE&#10;LAST&#10;ROOM" class="title game-title" />
+      <ui:VisualElement name="TitleLogo" class="title-logo" style="display:none;" />
+      <ui:VisualElement name="Divider" class="divider" />
+      <ui:Button name="NewGameButton" text="NEW GAME" class="button button--default" focusable="true" tab-index="1" />
+      <ui:Button name="ContinueButton" text="CONTINUE" class="button" focusable="true" tab-index="2" />
+      <ui:Button name="LoadGameButton" text="LOAD GAME" class="button" focusable="true" tab-index="3" />
+      <ui:Button name="SettingsButton" text="SETTINGS" class="button" focusable="true" tab-index="4" />
+      <ui:Button name="QuitButton" text="QUIT" class="button button--danger" focusable="true" tab-index="5" />
+      <ui:Label name="Hint" text="Some doors should stay closed." class="hint hint--left" />
+    </ui:VisualElement>
+  </ui:VisualElement>
+</ui:UXML>

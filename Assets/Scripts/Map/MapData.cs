@@ -6,9 +6,9 @@ namespace MyGame.Map
 {
     /// <summary>
     /// CONTENT ONLY. One asset per region/level: the artwork layers, where they sit on the canvas, and the markers.
-    /// No logic besides coordinate maths. Create via: Create > Practice3D > Map Data.
+    /// No logic besides coordinate maths. Create via: Create > Game > Map Data.
     /// </summary>
-    [CreateAssetMenu(fileName = "MapData", menuName = "Practice3D/Map Data")]
+    [CreateAssetMenu(fileName = "MapData", menuName = "Game/Map Data")]
     public class MapData : ScriptableObject
     {
         [Header("Identity")]

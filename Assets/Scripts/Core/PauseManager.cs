@@ -5,7 +5,7 @@ using MyGame.UI;
 namespace MyGame.Core
 {
     /// <summary>
-    /// Compatibility shim. The real pause logic now lives in Practice3D.UI.GameState (reference-counted by owner).
+    /// Compatibility shim. The real pause logic now lives in MyGame.UI.GameState (reference-counted by owner).
     /// This keeps the old API (Instance, IsPaused, Pause, Resume, Toggle, OnPauseStateChanged) so existing code still compiles.
     /// For new code, use GameState directly.
     /// </summary>

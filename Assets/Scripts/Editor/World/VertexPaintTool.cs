@@ -46,7 +46,7 @@ namespace MyGame.World.EditorTools
         double lastTime;
 
         [MenuItem("Tools/Vertex Paint Tool")]
-        public static void ShowWindow() => GetWindow<VertexPaintTool>("Vertex Paint");
+        public static void ShowWindow() => GetWindow<VertexPaintTool>(MyGame.UI.ProjectInfo.Title("Vertex Paint"));
 
         void OnEnable()
         {

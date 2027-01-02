@@ -16,7 +16,7 @@ namespace MyGame.AI.EditorTools
         public static void OpenWindow()
         {
             var window = GetWindow<EnemyGraphEditorWindow>();
-            window.titleContent = new GUIContent("Enemy Graph Editor");
+            window.titleContent = new GUIContent(MyGame.UI.ProjectInfo.Title("Enemy Graph Editor"));
             window.Show();
         }
 

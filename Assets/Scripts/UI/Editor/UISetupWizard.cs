@@ -31,7 +31,7 @@ namespace MyGame.UI.EditorTools
         bool scanned;
 
         [MenuItem("Tools/UI/Setup Wizard")]
-        static void Open() { GetWindow<UISetupWizard>("UI Setup Wizard"); }
+        static void Open() { GetWindow<UISetupWizard>(MyGame.UI.ProjectInfo.Title("UI Setup Wizard")); }
 
         void OnEnable() { if (config == null) config = Resources.Load<UIConfig>("UIConfig"); }
 

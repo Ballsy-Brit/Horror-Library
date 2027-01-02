@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+  <ui:Style src="screens.uss" />
+  <ui:VisualElement name="LoadingRoot" class="loading-screen screen-root">
+    <ui:Label text="LOADING..." class="title" />
+    <ui:VisualElement class="loading-bar">
+      <ui:VisualElement name="ProgressBar" class="loading-bar__fill" />
+    </ui:VisualElement>
+  </ui:VisualElement>
+</ui:UXML>

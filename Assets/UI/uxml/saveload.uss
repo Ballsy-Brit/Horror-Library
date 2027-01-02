@@ -1,0 +1,92 @@
+/* Save / Load screen. Imported by SaveLoadMenu.uxml next to menu.uss. Uses the same theme variables. */
+
+.saveload-panel {
+  width: var(--saveload-width, 760px);
+  min-width: 420px;
+  max-width: 92%;
+  max-height: 92%;
+}
+
+.slot-list {
+  flex-shrink: 1;
+  flex-grow: 0;
+  min-height: 120px;
+  max-height: 520px;
+}
+
+/* a row = a Button created by SaveSlotsView (it also has the theme's "button" class) */
+.menu-panel .save-slot {
+  flex-direction: row;
+  align-items: center;
+  min-height: 64px;
+  margin: 4px 4px 4px 0;
+  padding: 6px 14px;
+  letter-spacing: 0.5px;
+  width: auto;
+  align-self: auto;
+  -unity-text-align: middle-left;
+}
+
+.save-slot__tag {
+  width: 110px;
+  flex-shrink: 0;
+  color: rgb(235, 64, 74);
+  font-size: 15px;
+  -unity-font-style: bold;
+  letter-spacing: 1.5px;
+  -unity-text-align: middle-left;
+}
+
+.save-slot__body {
+  flex-grow: 1;
+  flex-shrink: 1;
+}
+
+.save-slot__location {
+  color: rgb(244, 238, 230);
+  font-size: 17px;
+  -unity-font-style: bold;
+  -unity-text-align: middle-left;
+}
+
+.save-slot__detail {
+  color: rgb(190, 182, 175);
+  font-size: 13px;
+  -unity-font-style: normal;
+  -unity-text-align: middle-left;
+}
+
+/* EMPTY slots: much darker plate, text still easy to read */
+.menu-panel .save-slot--empty {
+  background-color: rgba(2, 2, 2, 0.95);
+  border-color: rgb(40, 16, 18);
+  border-left-color: rgb(80, 24, 28);
+}
+
+.menu-panel .save-slot--empty .save-slot__tag {
+  color: rgb(190, 58, 66);
+}
+
+.menu-panel .save-slot--empty .save-slot__location {
+  color: rgb(205, 197, 190);
+  -unity-font-style: normal;
+}
+
+.menu-panel .save-slot--empty .save-slot__detail {
+  color: rgb(150, 143, 137);
+}
+
+/* DAMAGED slots */
+.menu-panel .save-slot--corrupt {
+  background-color: rgba(30, 6, 8, 0.92);
+}
+
+.menu-panel .save-slot--corrupt .save-slot__location {
+  color: rgb(235, 110, 110);
+}
+
+.save-status {
+  margin-top: 8px;
+  min-height: 16px;
+  color: rgb(205, 197, 190);
+}

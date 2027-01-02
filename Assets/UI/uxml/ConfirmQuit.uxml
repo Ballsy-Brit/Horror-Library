@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+  <ui:Style src="menu.uss" />
+  <ui:VisualElement name="Container" class="container container--overlay">
+    <ui:VisualElement name="Panel" class="menu-panel confirm-panel">
+      <ui:Label name="Title" text="QUIT GAME?" class="title pause-title" />
+      <ui:VisualElement name="Divider" class="divider" />
+      <ui:Label name="Message" text="Are you sure you want to exit the game?" class="confirm-text" />
+      <ui:VisualElement name="Buttons" class="confirm-buttons">
+        <ui:Button name="YesButton" text="YES" class="button button--danger" focusable="true" tab-index="1" />
+        <ui:Button name="NoButton" text="NO" class="button button--default" focusable="true" tab-index="2" />
+      </ui:VisualElement>
+      <ui:Label name="Hint" text="Esc = No" class="hint" />
+    </ui:VisualElement>
+  </ui:VisualElement>
+</ui:UXML>

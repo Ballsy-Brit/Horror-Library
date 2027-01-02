@@ -9,7 +9,7 @@ namespace MyGame.Saving
     /// Auto-filled in the editor (and re-generated if you duplicate the object). Prefab ASSETS stay empty on purpose:
     /// every placed instance gets its own id.
     /// Objects without this component still work: they fall back to an id built from scene + hierarchy path
-    /// (fine until you rename or move them). Add the component, or run Practice3D > Saving > Add SaveId..., to be safe.
+    /// (fine until you rename or move them). Add the component, or run Tools > Saving > Add SaveId..., to be safe.
     /// </summary>
     [DisallowMultipleComponent]
     public class SaveId : MonoBehaviour

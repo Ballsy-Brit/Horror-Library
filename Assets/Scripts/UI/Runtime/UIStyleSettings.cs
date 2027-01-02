@@ -24,9 +24,9 @@ namespace MyGame.UI
     /// Colours, opacity, sizes and font are written into a generated USS file (see "Generated Sheet") every time you
     /// change something here, so it works with hover/focus states and updates live in the editor.
     /// Title/logo/tagline are applied to the main menu when it is created.
-    /// Create via: Create > Practice3D > UI Style.
+    /// Create via: Create > Game > UI Style.
     /// </summary>
-    [CreateAssetMenu(fileName = "UIStyle", menuName = "Practice3D/UI Style")]
+    [CreateAssetMenu(fileName = "UIStyle", menuName = "Game/UI Style")]
     public class UIStyleSettings : ScriptableObject
     {
         [Tooltip("Darkness of the full-screen overlay behind Pause, Settings and World. 0 = see-through, 1 = solid.")]

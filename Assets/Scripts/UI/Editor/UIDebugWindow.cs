@@ -11,7 +11,7 @@ namespace MyGame.UI.EditorTools
         Vector2 scroll;
 
         [MenuItem("Tools/UI/Debug Window")]
-        static void Open() { GetWindow<UIDebugWindow>("UI Debug"); }
+        static void Open() { GetWindow<UIDebugWindow>(MyGame.UI.ProjectInfo.Title("UI Debug")); }
 
         void OnInspectorUpdate() { if (Application.isPlaying) Repaint(); }
 

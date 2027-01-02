@@ -3,7 +3,6 @@ using System.Collections;
 using UnityEngine;
 using FMODUnity;
 using FMOD.Studio;
-using MyGame.AI;
 
 namespace MyGame.Player
 {
@@ -68,10 +67,27 @@ namespace MyGame.Player
         [Tooltip("Optional FMOD event played the moment the player steps into water.")]
         [SerializeField] private EventReference waterEntrySplashEvent;
 
-        [Header("Water – Camera Link")]
-        [Tooltip("Reference to the PlayerCamera so it can be told when the player enters/exits water (drives the water head-bob branch). Assign in the Inspector.")]
-        [SerializeField] private PlayerCamera playerCamera;
         // ──────────────────────────────────────────────────────────────────────────────────────
+
+        [Header("Profile (empty = use the values on this component)")]
+        [SerializeField] private MovementProfile profile;
+
+        private MovementProfile runtimeProfile;
+        private MovementProfile P => runtimeProfile != null ? runtimeProfile
+            : runtimeProfile = profile != null ? profile : FromCurrentValues();
+
+        /// <summary>A profile matching this component's values (step rhythm comes from the camera).</summary>
+        public MovementProfile FromCurrentValues()
+        {
+            var result = PlayerServices.FromComponent<MovementProfile>(this);
+            var view = GetComponent<PlayerCamera>();
+            if (view != null) JsonUtility.FromJsonOverwrite(JsonUtility.ToJson(view), result);
+            return result;
+        }
+
+        /// <summary>Clock shared by footsteps and head bob.</summary>
+        public float StepPhase { get; private set; }
+        public float WaterPhase { get; private set; }
 
         private CharacterController characterController;
         private float verticalVelocity;
@@ -106,44 +122,76 @@ namespace MyGame.Player
         public bool IsOnStairs { get; private set; } = false;
         public bool IsInWater => isInWater;
 
-        void Start()
+        void Awake()
         {
             characterController = GetComponent<CharacterController>();
-
-            if (playerCamera == null)
-                playerCamera = GetComponentInChildren<PlayerCamera>();
-
-            if (playerCamera != null)
-                playerCamera.OnFootstep += OnCameraFootstep;
         }
+
+        /// <summary>True if there is room to stand up.</summary>
+        public bool CanStand()
+        {
+            Bounds body = characterController.bounds;
+            float radius = characterController.radius * 0.9f;
+            float reach = body.min.y + P.standingHeight - radius - body.center.y;
+            if (reach <= 0f) return true;
+            foreach (RaycastHit hit in Physics.SphereCastAll(body.center, radius, Vector3.up, reach,
+                         Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
+                if (!hit.collider.transform.IsChildOf(transform) && hit.distance > 0f) return false;
+            return true;
+        }
+
+        // Footsteps keep their rhythm whether or not the camera bobs.
+        private void AdvanceStepClock(Vector2 input, bool isSprinting, bool isCrouching)
+        {
+            bool moving = Mathf.Abs(input.x) > 0.1f || Mathf.Abs(input.y) > 0.1f;
+            if (isInWater)
+            {
+                if (!moving) { WaterPhase = 0f; return; }
+                float before = WaterPhase;
+                WaterPhase += Time.deltaTime * P.waterBobSpeed * Mathf.PI * 2f;
+                if (PassedLowPoint(before, WaterPhase)) TakeStep();
+                return;
+            }
+
+            WaterPhase = 0f;
+            if (!moving) return;
+            float speed = IsOnStairs
+                ? 0.5f * (isCrouching ? P.stairCrouchBobSpeed : isSprinting ? P.stairSprintBobSpeed : P.stairWalkBobSpeed)
+                : (isCrouching ? P.crouchBobSpeed : isSprinting ? P.sprintBobSpeed : P.walkBobSpeed);
+            float previous = StepPhase;
+            StepPhase += Time.deltaTime * speed;
+            if (PassedLowPoint(previous, StepPhase)) TakeStep();
+        }
+
+        // A step lands at the bottom of the wave.
+        private static bool PassedLowPoint(float from, float to) =>
+            Mathf.Floor((to - Mathf.PI * 1.5f) / (Mathf.PI * 2f)) > Mathf.Floor((from - Mathf.PI * 1.5f) / (Mathf.PI * 2f));
 
         // ──────────────────────────────────────────────────────────────────────────────────────
         //  WATER DETECTION  (tag-based – WaterInteractionTrigger untouched)
         // ──────────────────────────────────────────────────────────────────────────────────────
         void OnTriggerEnter(Collider other)
         {
-            if (!other.CompareTag(waterTag)) return;
+            if (!other.CompareTag(P.waterTag)) return;
 
             bool wasInWater = isInWater;
             isInWater = true;
-            playerCamera?.SetInWater(true);
 
             // Stop current footstep so water clip starts fresh
             StopCurrentFootstep();
 
             // One-shot entry splash (optional – safe if field is empty)
-            if (!wasInWater && !waterEntrySplashEvent.IsNull)
+            if (!wasInWater && !P.waterEntrySplashEvent.IsNull)
             {
-                RuntimeManager.PlayOneShotAttached(waterEntrySplashEvent, gameObject);
+                RuntimeManager.PlayOneShotAttached(P.waterEntrySplashEvent, gameObject);
             }
         }
 
         void OnTriggerExit(Collider other)
         {
-            if (!other.CompareTag(waterTag)) return;
+            if (!other.CompareTag(P.waterTag)) return;
 
             isInWater = false;
-            playerCamera?.SetInWater(false);
 
             // Stop the water footstep so the dry clip starts fresh on next step
             StopCurrentFootstep();
@@ -166,7 +214,7 @@ namespace MyGame.Player
         // ──────────────────────────────────────────────────────────────────────────────────────
         public void HandleMovement(Vector2 input, bool isSprinting, bool isCrouching)
         {
-            float currentSpeed = walkSpeed;
+            float currentSpeed = P.walkSpeed;
 
             // ── Stair detection ──────────────────────────────────────────────────────────────
             if (characterController.isGrounded)
@@ -195,27 +243,27 @@ namespace MyGame.Player
             {
                 isCrouching = false; // crouching disabled in water
 
-                characterController.height = Mathf.Lerp(characterController.height, standingHeight, Time.deltaTime * 10f);
-                currentSpeed = isSprinting ? waterSprintSpeed : waterWalkSpeed;
+                characterController.height = Mathf.Lerp(characterController.height, P.standingHeight, Time.deltaTime * 10f);
+                currentSpeed = isSprinting ? P.waterSprintSpeed : P.waterWalkSpeed;
             }
             else
             {
                 // ── Normal crouch / sprint ──────────────────────────────────────────────────
                 if (isCrouching)
                 {
-                    currentSpeed = crouchSpeed;
-                    characterController.height = Mathf.Lerp(characterController.height, crouchHeight, Time.deltaTime * 10f);
+                    currentSpeed = P.crouchSpeed;
+                    characterController.height = Mathf.Lerp(characterController.height, P.crouchHeight, Time.deltaTime * 10f);
                 }
                 else
                 {
                     if (isSprinting)
-                        currentSpeed = sprintSpeed;
+                        currentSpeed = P.sprintSpeed;
 
-                    characterController.height = Mathf.Lerp(characterController.height, standingHeight, Time.deltaTime * 10f);
+                    characterController.height = Mathf.Lerp(characterController.height, P.standingHeight, Time.deltaTime * 10f);
                 }
 
                 if (IsOnStairs)
-                    currentSpeed *= stairSpeedMultiplier;
+                    currentSpeed *= P.stairSpeedMultiplier;
             }
 
             // ── Gravity ──────────────────────────────────────────────────────────────────────
@@ -227,12 +275,13 @@ namespace MyGame.Player
                 verticalVelocity = -2f;
 
             if (IsOnStairs && verticalVelocity <= 0f)
-                verticalVelocity -= stairDownForce;
+                verticalVelocity -= P.stairDownForce;
 
             characterController.Move((move * currentSpeed + Vector3.up * verticalVelocity) * Time.deltaTime);
 
             // ── Audio ────────────────────────────────────────────────────────────────────────
             HandleAudio(input, isSprinting, isCrouching);
+            AdvanceStepClock(input, isSprinting, isCrouching);
         }
 
         // ──────────────────────────────────────────────────────────────────────────────────────
@@ -262,13 +311,7 @@ namespace MyGame.Player
             // Note: noise emission is now performed per-step when the camera invokes the footstep event.
         }
 
-        private void OnDestroy()
-        {
-            if (playerCamera != null)
-                playerCamera.OnFootstep -= OnCameraFootstep;
-        }
-
-        private void OnCameraFootstep()
+        private void TakeStep()
         {
             // Only produce a step if we were moving last frame
             if (!lastIsMoving) return;
@@ -276,15 +319,15 @@ namespace MyGame.Player
             EventReference ev = GetFootstepEvent(lastIsSprinting, lastIsCrouching);
             if (ev.IsNull) return;
 
-            float noiseLoudness = lastIsCrouching ? crouchNoiseLoudness : (lastIsSprinting ? sprintNoiseLoudness : walkNoiseLoudness);
+            float noiseLoudness = lastIsCrouching ? P.crouchNoiseLoudness : (lastIsSprinting ? P.sprintNoiseLoudness : P.walkNoiseLoudness);
 
             // Select per-movement offset (inspector sliders)
             float offset = 0f;
-            if (isInWater) offset = waterFootstepOffset;
-            else if (IsOnStairs) offset = stairFootstepOffset;
-            else if (lastIsCrouching) offset = crouchFootstepOffset;
-            else if (lastIsSprinting) offset = sprintFootstepOffset;
-            else offset = walkFootstepOffset;
+            if (isInWater) offset = P.waterFootstepOffset;
+            else if (IsOnStairs) offset = P.stairFootstepOffset;
+            else if (lastIsCrouching) offset = P.crouchFootstepOffset;
+            else if (lastIsSprinting) offset = P.sprintFootstepOffset;
+            else offset = P.walkFootstepOffset;
 
             // Cancel any pending delayed step before scheduling a new one
             StopPendingFootstep();
@@ -303,7 +346,7 @@ namespace MyGame.Player
         private void PlayFootstepImmediate(EventReference ev, float noiseLoudness)
         {
             RuntimeManager.PlayOneShotAttached(ev, gameObject);
-            NoiseManager.Instance?.EmitNoise(transform.position, noiseLoudness);
+            PlayerServices.Noise?.Invoke(transform.position, noiseLoudness, PlayerNoise.Step);
             // Clear pending coroutine reference if this was triggered immediately
             pendingFootstepCoroutine = null;
         }
@@ -345,26 +388,26 @@ namespace MyGame.Player
         {
             if (isInWater)
             {
-                return isSprinting ? waterSprintFootstepEvent : waterWalkFootstepEvent;
+                return isSprinting ? P.waterSprintFootstepEvent : P.waterWalkFootstepEvent;
             }
 
             if (IsOnStairs)
             {
                 if (isCrouching)
-                    return stairCrouchFootstepEvent;
+                    return P.stairCrouchFootstepEvent;
                 else if (isSprinting)
-                    return stairSprintFootstepEvent;
+                    return P.stairSprintFootstepEvent;
                 else
-                    return stairWalkFootstepEvent;
+                    return P.stairWalkFootstepEvent;
             }
 
             // Normal (non-stair) ground
             if (isCrouching)
-                return crouchFootstepEvent;
+                return P.crouchFootstepEvent;
             else if (isSprinting)
-                return sprintFootstepEvent;
+                return P.sprintFootstepEvent;
             else
-                return walkFootstepEvent;
+                return P.walkFootstepEvent;
         }
 
         /// <summary>

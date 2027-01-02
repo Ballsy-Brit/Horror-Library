@@ -1,8 +1,6 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
-using MyGame.AI;
 using FMODUnity;
-using MyGame.Core;
+using MyGame.UI;
 
 namespace MyGame.Player
 {
@@ -13,10 +11,11 @@ namespace MyGame.Player
         private PlayerLocomotion locomotion;
         private PlayerCamera playerCamera;
 
-        private InputAction moveAction;
-        private InputAction sprintAction;
-        private InputAction crouchAction;
-        private InputAction lookAction;
+        private PlayerInputReader input;
+        private System.IDisposable eventLock;
+
+        /// <summary>Dialogue, cutscenes and other systems restrict the player through this.</summary>
+        public PlayerPermissions Permissions { get; } = new PlayerPermissions();
 
         private bool isCrouched = false;
 
@@ -29,10 +28,12 @@ namespace MyGame.Player
         [Tooltip("FMOD event to play when stamina is fully drained.")]
         [SerializeField] private EventReference staminaDepletedEvent;
 
-        private float currentStamina;
-        private float staminaRecoveryTimer = 0f;
-        private bool isStaminaDepleted = false;
-        private bool hasPlayedDepletedAudio = false;
+        [Header("Profile (empty = use the values above)")]
+        [SerializeField] private StaminaProfile staminaProfile;
+
+        private StaminaProfile staminaSettings;
+        private PlayerStamina stamina;
+        private bool isSprinting;
 
         // Placeholder for future screen effect
         public System.Action OnStaminaDepletedEffect;
@@ -44,220 +45,104 @@ namespace MyGame.Player
             locomotion = GetComponent<PlayerLocomotion>();
             playerCamera = GetComponent<PlayerCamera>();
 
-            // Set up input actions for New Input System
-            moveAction = new InputAction("Move");
-            moveAction.AddCompositeBinding("2DVector(mode=2)") // mode 2 is Digital Normalized
-                .With("Up", "<Keyboard>/w")
-                .With("Down", "<Keyboard>/s")
-                .With("Left", "<Keyboard>/a")
-                .With("Right", "<Keyboard>/d")
-                .With("Up", "<Gamepad>/leftStick/up")
-                .With("Down", "<Gamepad>/leftStick/down")
-                .With("Left", "<Gamepad>/leftStick/left")
-                .With("Right", "<Gamepad>/leftStick/right");
+            input = new PlayerInputReader();
 
-            sprintAction = new InputAction("Sprint", binding: "<Keyboard>/leftShift");
-            sprintAction.AddBinding("<Gamepad>/leftStickPress");
-
-            crouchAction = new InputAction("Crouch", binding: "<Keyboard>/c");
-            crouchAction.AddBinding("<Gamepad>/rightStickPress");
-
-            lookAction = new InputAction("Look", binding: "<Pointer>/delta");
-            lookAction.AddBinding("<Gamepad>/rightStick")
-                .WithProcessor("scaleVector2(x=150,y=150)"); // Gamepad scaling increased since we removed delta time multiplication
-
-            // Stamina system init
-            currentStamina = maxStamina;
+            staminaSettings = staminaProfile != null ? staminaProfile : PlayerServices.FromComponent<StaminaProfile>(this);
+            stamina = new PlayerStamina(staminaSettings);
         }
+
+        /// <summary>Raised when a player starts, so game systems can attach themselves.</summary>
+        public static event System.Action<PlayerController> Spawned;
+
+        private void Start() => Spawned?.Invoke(this);
 
         private void OnEnable()
         {
-            SubscribeToPauseState();
-            SetGameplayActionsEnabled(PauseManager.Instance == null || !PauseManager.Instance.IsPaused);
+            GameState.PauseChanged += HandlePauseStateChanged;
+            input.SetEnabled(!GameState.IsPaused);
         }
 
         private void OnDisable()
         {
-            UnsubscribeFromPauseState();
-            SetGameplayActionsEnabled(false);
+            GameState.PauseChanged -= HandlePauseStateChanged;
+            input?.SetEnabled(false);
         }
 
-        private void OnDestroy()
+        private void OnDestroy() => input?.Dispose();
+
+        /// <summary>Blocks every control. Usable from UnityEvents and the Simple Event Trigger.</summary>
+        public void LockControls()
         {
-            UnsubscribeFromPauseState();
-            moveAction?.Dispose();
-            sprintAction?.Dispose();
-            crouchAction?.Dispose();
-            lookAction?.Dispose();
+            if (eventLock != null) return;
+            eventLock = Permissions.Block(PlayerCapability.All, "Event");
+            playerCamera?.ResetLookState();
         }
 
-        private void SubscribeToPauseState()
+        public void UnlockControls()
         {
-            if (PauseManager.Instance != null)
-            {
-                PauseManager.Instance.OnPauseStateChanged += HandlePauseStateChanged;
-            }
-        }
-
-        private void UnsubscribeFromPauseState()
-        {
-            if (PauseManager.Instance != null)
-            {
-                PauseManager.Instance.OnPauseStateChanged -= HandlePauseStateChanged;
-            }
+            eventLock?.Dispose();
+            eventLock = null;
         }
 
         private void HandlePauseStateChanged(bool isPaused)
         {
-            SetGameplayActionsEnabled(!isPaused);
-
-            if (playerCamera != null)
-            {
-                playerCamera.ResetLookState();
-            }
+            input?.SetEnabled(!isPaused);
+            playerCamera?.ResetLookState();
         }
 
-        private void SetGameplayActionsEnabled(bool enabled)
+        // Blocked controls read as "nothing pressed".
+        private Vector2 MoveInput => Permissions.Can(PlayerCapability.Move) ? input.Move : Vector2.zero;
+
+        private void Update()
         {
-            if (enabled)
+            if (GameState.IsPaused) return;
+
+            Vector2 move = MoveInput;
+            bool moving = move.sqrMagnitude > 0.01f;
+            UpdateCrouch();
+
+            isSprinting = moving && !isCrouched && !stamina.Depleted
+                && Permissions.Can(PlayerCapability.Sprint) && input.SprintHeld;
+
+            if (playerCamera != null && Permissions.Can(PlayerCapability.Look)) playerCamera.HandleLook(input.Look);
+            locomotion.HandleMovement(move, isSprinting, isCrouched);
+            playerCamera?.SetMovement(move, isSprinting, isCrouched);
+
+            // Continuous movement noise (footsteps add their own).
+            if (moving)
             {
-                moveAction?.Enable();
-                sprintAction?.Enable();
-                crouchAction?.Enable();
-                lookAction?.Enable();
+                if (isSprinting) PlayerServices.Noise?.Invoke(transform.position, 1.0f, PlayerNoise.Sprint);
+                else if (isCrouched) PlayerServices.Noise?.Invoke(transform.position, 0.2f, PlayerNoise.Crouch);
+                else PlayerServices.Noise?.Invoke(transform.position, 0.5f, PlayerNoise.Walk);
             }
-            else
+
+            if (stamina.Tick(isSprinting, Time.deltaTime))
             {
-                moveAction?.Disable();
-                sprintAction?.Disable();
-                crouchAction?.Disable();
-                lookAction?.Disable();
+                if (!staminaSettings.staminaDepletedEvent.IsNull)
+                    RuntimeManager.PlayOneShotAttached(staminaSettings.staminaDepletedEvent, gameObject);
+                OnStaminaDepletedEffect?.Invoke();
             }
+            OnStaminaChanged?.Invoke(stamina.Current, stamina.Max);
         }
 
-        void Update()
+        private void UpdateCrouch()
         {
-            if (PauseManager.Instance != null && PauseManager.Instance.IsPaused)
-            {
-                return;
-            }
+            // A blocked crouch keeps the current stance, so nobody pops up during a conversation.
+            if (!Permissions.Can(PlayerCapability.Crouch)) return;
 
-            HandleInput();
-            HandleStamina();
+            bool wanted = isCrouched;
+            if (PlayerServices.ToggleCrouch?.Invoke() ?? false)
+            {
+                if (input.CrouchPressed) wanted = !isCrouched;
+            }
+            else wanted = input.CrouchHeld;
+
+            if (isCrouched && !wanted && !locomotion.CanStand()) return; // no headroom
+            isCrouched = wanted;
         }
 
-        private void HandleInput()
-        {
-            Vector2 inputDirection = moveAction.ReadValue<Vector2>();
-            bool wantsToSprint = sprintAction.IsPressed();
-
-            bool toggleCrouch = GameSettings.Instance != null && GameSettings.Instance.toggleCrouch;
-
-            if (toggleCrouch)
-            {
-                if (crouchAction.WasPressedThisFrame())
-                {
-                    isCrouched = !isCrouched;
-                }
-            }
-            else
-            {
-                isCrouched = crouchAction.IsPressed();
-            }
-
-            // --- Stamina logic: block sprinting if stamina is depleted ---
-            bool canSprint = !isStaminaDepleted && wantsToSprint && !isCrouched && inputDirection.sqrMagnitude > 0.01f;
-            locomotion.HandleMovement(inputDirection, canSprint, isCrouched);
-
-            // Emit noise based on movement state. These values are base loudness and will be modified by NoiseManager weights.
-            if (inputDirection.sqrMagnitude > 0.01f)
-            {
-                Vector3 position = transform.position;
-                if (canSprint)
-                {
-                    NoiseManager.Instance?.EmitNoise(position, 1.0f, AI.NoiseEvent.NoiseType.Sprint);
-                }
-                else if (isCrouched)
-                {
-                    NoiseManager.Instance?.EmitNoise(position, 0.2f, AI.NoiseEvent.NoiseType.Crouch);
-                }
-                else
-                {
-                    NoiseManager.Instance?.EmitNoise(position, 0.5f, AI.NoiseEvent.NoiseType.Walk);
-                }
-            }
-
-            Vector2 lookInput = lookAction.ReadValue<Vector2>();
-            if (playerCamera != null)
-            {
-                playerCamera.SetOnStairs(locomotion.IsOnStairs);
-                playerCamera.HandleLook(lookInput);
-                playerCamera.HandleHeadBob(inputDirection, canSprint, isCrouched);
-            }
-        }
-
-        private void HandleStamina()
-        {
-            Vector2 inputDirection = moveAction.ReadValue<Vector2>();
-            bool wantsToSprint = sprintAction.IsPressed();
-            bool isMoving = inputDirection.sqrMagnitude > 0.01f;
-            bool isActuallySprinting = wantsToSprint && !isStaminaDepleted && !isCrouched && isMoving;
-
-            if (isActuallySprinting)
-            {
-                currentStamina -= staminaDrainRate * Time.deltaTime;
-                staminaRecoveryTimer = 0f;
-                if (currentStamina <= 0f)
-                {
-                    currentStamina = 0f;
-                    isStaminaDepleted = true;
-                    if (!hasPlayedDepletedAudio && !staminaDepletedEvent.IsNull)
-                    {
-                        RuntimeManager.PlayOneShotAttached(staminaDepletedEvent, gameObject);
-                        hasPlayedDepletedAudio = true;
-                    }
-                    // Placeholder for screen effect
-                    OnStaminaDepletedEffect?.Invoke();
-                }
-            }
-            else
-            {
-                if (currentStamina < maxStamina)
-                {
-                    staminaRecoveryTimer += Time.deltaTime;
-                    if (isStaminaDepleted)
-                    {
-                        // Only start refilling after delay
-                        if (staminaRecoveryTimer >= staminaRecoveryDelay)
-                        {
-                            currentStamina += staminaRecoveryRate * Time.deltaTime;
-                            if (currentStamina >= maxStamina)
-                            {
-                                currentStamina = maxStamina;
-                                isStaminaDepleted = false;
-                                hasPlayedDepletedAudio = false;
-                            }
-                        }
-                    }
-                    else
-                    {
-                        // Normal refill (not fully depleted)
-                        currentStamina += staminaRecoveryRate * Time.deltaTime;
-                        if (currentStamina > maxStamina) currentStamina = maxStamina;
-                    }
-                }
-                else
-                {
-                    staminaRecoveryTimer = 0f;
-                }
-            }
-            // Placeholder for UI update
-            OnStaminaChanged?.Invoke(currentStamina, maxStamina);
-        }
-
-        // Optionally expose stamina for UI
-        public float GetStamina() => currentStamina;
-        public float GetMaxStamina() => maxStamina;
-        public bool IsStaminaDepleted() => isStaminaDepleted;
+        public float GetStamina() => stamina.Current;
+        public float GetMaxStamina() => stamina.Max;
+        public bool IsStaminaDepleted() => stamina.Depleted;
     }
 }

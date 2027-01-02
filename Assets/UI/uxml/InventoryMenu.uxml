@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+  <ui:Style src="screens.uss" />
+  <ui:VisualElement name="Container" class="container inventory-root screen-root">
+	<ui:VisualElement class="panel-large">
+	  <ui:Label text="INVENTORY" class="title" />
+	  <ui:VisualElement class="inventory-grid" name="ItemGrid">
+		<!-- 25 example slots -->
+		<ui:VisualElement class="item-slot" name="Slot0" />
+		<ui:VisualElement class="item-slot" name="Slot1" />
+		<ui:VisualElement class="item-slot" name="Slot2" />
+		<ui:VisualElement class="item-slot" name="Slot3" />
+		<ui:VisualElement class="item-slot" name="Slot4" />
+		<ui:VisualElement class="item-slot" name="Slot5" />
+		<ui:VisualElement class="item-slot" name="Slot6" />
+		<ui:VisualElement class="item-slot" name="Slot7" />
+		<ui:VisualElement class="item-slot" name="Slot8" />
+		<ui:VisualElement class="item-slot" name="Slot9" />
+		<ui:VisualElement class="item-slot" name="Slot10" />
+		<ui:VisualElement class="item-slot" name="Slot11" />
+		<ui:VisualElement class="item-slot" name="Slot12" />
+		<ui:VisualElement class="item-slot" name="Slot13" />
+		<ui:VisualElement class="item-slot" name="Slot14" />
+		<ui:VisualElement class="item-slot" name="Slot15" />
+		<ui:VisualElement class="item-slot" name="Slot16" />
+		<ui:VisualElement class="item-slot" name="Slot17" />
+		<ui:VisualElement class="item-slot" name="Slot18" />
+		<ui:VisualElement class="item-slot" name="Slot19" />
+		<ui:VisualElement class="item-slot" name="Slot20" />
+		<ui:VisualElement class="item-slot" name="Slot21" />
+		<ui:VisualElement class="item-slot" name="Slot22" />
+		<ui:VisualElement class="item-slot" name="Slot23" />
+		<ui:VisualElement class="item-slot" name="Slot24" />
+	  </ui:VisualElement>
+	  <ui:VisualElement style="margin-top:12px; display:flex; flex-direction:row; justify-content:space-between;">
+		<ui:Label text="Item Info" />
+		<ui:Button name="CloseInventoryButton" text="Close" class="button button--default" />
+	  </ui:VisualElement>
+	</ui:VisualElement>
+  </ui:VisualElement>
+</ui:UXML>

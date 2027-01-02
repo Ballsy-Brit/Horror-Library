@@ -7,7 +7,7 @@ namespace MyGame.UI.EditorTools
 {
     /// <summary>
     /// Select your HorrorUI shader graph in the Project window, then run
-    /// Tools > Practice3D > UI > Create Horror UI Materials.
+    /// Tools > UI > Create Horror UI Materials.
     /// It makes Panel / Button / Title / Background materials from the SAME shader with different preset values
     /// and assigns them to your UI Style asset (Shaders section). Re-running overwrites those four presets.
     /// </summary>
@@ -32,7 +32,7 @@ namespace MyGame.UI.EditorTools
             tint = new Color(0.78f, 0.7f, 0.55f), vigColor = new Color(0.12f, 0.01f, 0.01f)
         };
 
-        [MenuItem("Tools/Practice3D/UI/Create Horror UI Materials")]
+        [MenuItem("Tools/UI/Create Horror UI Materials")]
         static void Create()
         {
             var shader = Selection.activeObject as Shader;

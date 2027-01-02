@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+  <ui:Style src="menu.uss" />
+  <ui:Style src="screens.uss" />
+  <ui:VisualElement name="Container" class="container container--overlay world-container">
+    <ui:VisualElement name="Panel" class="menu-panel world-panel">
+
+      <!-- Tab order MUST match the hotkeys: 0 Inventory (I), 1 Journal (J), 2 Map (M) -->
+      <ui:VisualElement name="Tabs" class="tab-row">
+        <ui:Button name="TabInventoryButton" text="INVENTORY" class="button tab" focusable="true" />
+        <ui:Button name="TabJournalButton" text="JOURNAL" class="button tab" focusable="true" />
+        <ui:Button name="TabMapButton" text="MAP" class="button tab" focusable="true" />
+      </ui:VisualElement>
+      <ui:VisualElement name="Divider" class="divider" />
+
+      <ui:VisualElement name="Content" class="world-content">
+
+        <!-- 0: Inventory. Slots are created in code (InventoryMenuView) from PlayerInventory.MaxSlots. -->
+        <ui:VisualElement name="InventoryPanel" class="tab-panel row">
+          <ui:VisualElement class="sub-panel sub-panel--fill">
+            <ui:Label name="InventoryCount" text="Slots" class="inv-count" />
+            <ui:VisualElement name="ItemGrid" class="inventory-grid" />
+          </ui:VisualElement>
+          <ui:VisualElement name="ItemInfo" class="sub-panel inventory-info">
+            <ui:Image name="ItemPreview" class="item-preview" />
+            <ui:Label name="ItemInfoTitle" text="Item" class="title item-info-title" />
+            <ui:Label name="ItemInfoType" text="" class="item-info-type" />
+            <ui:Label name="ItemInfoBody" text="Select an item." class="item-info-body" />
+          </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- 1: Journal -->
+        <ui:VisualElement name="JournalPanel" class="tab-panel row" style="display:none;">
+          <!-- Entry list (left). Width: UI Style > Layout > Journal List Width. EntryList is inside a ScrollView, so long lists scroll. -->
+          <ui:VisualElement class="sub-panel sub-panel--side">
+            <ui:Label text="Entries" />
+            <ui:ScrollView name="EntryScroll" mode="Vertical" class="entry-scroll">
+              <ui:VisualElement name="EntryList" />
+            </ui:ScrollView>
+          </ui:VisualElement>
+          <!-- Entry detail (right). Title and body wrap; a long description scrolls instead of overflowing. -->
+          <ui:VisualElement class="sub-panel sub-panel--fill">
+            <ui:ScrollView name="EntryDetailScroll" mode="Vertical" class="entry-scroll">
+              <ui:Label name="EntryTitle" text="Selected Entry" class="title" style="-unity-text-align:upper-left; letter-spacing:2px;" />
+              <ui:Label name="EntryBody" text="Story text goes here..." style="margin-top:8px; white-space:normal;" />
+            </ui:ScrollView>
+          </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- 2: Map. The map fills the centre; legend + zoom controls sit in the bar underneath. -->
+        <ui:VisualElement name="MapPanel" class="tab-panel map-panel" style="display:none;">
+          <ui:VisualElement name="MapArea" class="sub-panel map-area">
+            <ui:Label name="MapPlaceholder" text="No map for this area yet." style="margin: 12px;" />
+          </ui:VisualElement>
+          <ui:VisualElement name="MapInfoBar" class="sub-panel map-info-bar">
+            <ui:VisualElement name="Legend" class="map-legend" />
+            <ui:VisualElement name="MapControls" class="map-controls">
+              <ui:Label text="Wheel: zoom   Drag: pan" class="map-hint" />
+              <ui:Button name="MapZoomOutButton" text="-" class="button map-btn" focusable="true" />
+              <ui:Button name="MapResetButton" text="CENTER" class="button map-btn" focusable="true" />
+              <ui:Button name="MapZoomInButton" text="+" class="button map-btn" focusable="true" />
+            </ui:VisualElement>
+          </ui:VisualElement>
+        </ui:VisualElement>
+
+      </ui:VisualElement>
+
+      <ui:Button name="CloseButton" text="CLOSE" class="button button--default button--close" focusable="true" style="margin-top:12px;" />
+      <ui:Label name="Hint" text="I / J / M switch tabs   •   Esc closes" class="hint" />
+    </ui:VisualElement>
+  </ui:VisualElement>
+</ui:UXML>

@@ -1,0 +1,9 @@
+{
+    "name": "MyGame.CameraCinemachine",
+    "rootNamespace": "MyGame.CameraCinemachine",
+    "references": ["Unity.Cinemachine"],
+    "autoReferenced": true,
+    "versionDefines": [
+        { "name": "com.unity.cinemachine", "expression": "3.0.0", "define": "MYGAME_CINEMACHINE" }
+    ]
+}

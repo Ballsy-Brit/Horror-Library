@@ -8,9 +8,9 @@ namespace MyGame.Saving
 {
     /// <summary>
     /// Settings for the save system. Put the asset at Assets/Resources/SaveConfig.asset
-    /// (Create > Practice3D > Save Config). If it is missing, the defaults below are used.
+    /// (Create > Game > Save Config). If it is missing, the defaults below are used.
     /// </summary>
-    [CreateAssetMenu(menuName = "Practice3D/Save Config", fileName = "SaveConfig")]
+    [CreateAssetMenu(menuName = "Game/Save Config", fileName = "SaveConfig")]
     public class SaveConfig : ScriptableObject
     {
         [Header("Slots")]

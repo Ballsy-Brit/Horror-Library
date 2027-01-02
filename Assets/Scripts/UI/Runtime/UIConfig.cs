@@ -13,7 +13,7 @@ namespace MyGame.UI
     /// The single source of truth for the whole UI. Put the asset at Assets/Resources/UIConfig.asset.
     /// Everything is data: screens, buttons, tabs, hotkeys, scene rules, themes, setting defaults.
     /// </summary>
-    [CreateAssetMenu(menuName = "Practice3D/UI Config", fileName = "UIConfig")]
+    [CreateAssetMenu(menuName = "Game/UI Config", fileName = "UIConfig")]
     public class UIConfig : ScriptableObject
     {
         [Tooltip("Drag the main menu scene here. Used by the LoadMainMenu button action.")]

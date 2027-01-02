@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+  <ui:Style src="screens.uss" />
+  <ui:VisualElement name="Container" class="container journal-root screen-root">
+	<ui:VisualElement class="panel-large">
+	  <ui:Label text="JOURNAL" class="title" />
+	  <ui:VisualElement style="display:flex; flex-direction:row; gap:12px; margin-top:12px;">
+		<ui:VisualElement style="width:200px; background-color:rgba(12,12,14,0.9); padding:8px; border-width:1px; border-color:rgba(120,20,20,0.6);">
+		  <ui:Label text="Entries" />
+		  <ui:VisualElement name="EntryList" />
+		</ui:VisualElement>
+		<ui:VisualElement style="flex:1; background-color:rgba(8,8,10,0.9); padding:8px; border-width:1px; border-color:rgba(120,20,20,0.6);">
+		  <ui:Label name="EntryTitle" text="Selected Entry" class="title" />
+		  <ui:Label name="EntryBody" text="Story text goes here..." style="margin-top:8px;" />
+		</ui:VisualElement>
+	  </ui:VisualElement>
+	  <ui:Button name="CloseJournalButton" text="Close" class="button button--default" style="margin-top:12px;" />
+	</ui:VisualElement>
+  </ui:VisualElement>
+</ui:UXML>

@@ -4,8 +4,9 @@
   <Project Path="FMODUnityResonanceEditor.csproj" />
   <Project Path="FMODUnityEditor.csproj" />
   <Project Path="FMODUnity.csproj" />
-  <Project Path="Practice3D.UI.Editor.csproj" />
+  <Project Path="MyGame.UI.Editor.csproj" />
   <Project Path="FMODUnityHaptics.csproj" />
-  <Project Path="Practice3D.UI.Runtime.csproj" />
+  <Project Path="MyGame.UI.Runtime.csproj" />
   <Project Path="FMODUnityResonance.csproj" />
+  <Project Path="MyGame.CameraCinemachine.csproj" />
 </Solution>

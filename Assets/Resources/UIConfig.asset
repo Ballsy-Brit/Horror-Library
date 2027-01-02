@@ -13,33 +13,33 @@ MonoBehaviour:
   m_Name: UIConfig
   m_EditorClassIdentifier: Practice3D.UI.Runtime::Practice3D.UI.UIConfig
   mainMenuScene:
-    guid: 0de1a5de855075649ae6e6c1b2bac900
-    path: Assets/Scenes/Game/MainMenu.unity
+    guid: d778accc5006f1843836b3e0e8eed293
+    path: Assets/Scenes/MainMenu.unity
     name: MainMenu
   gameScene:
-    guid: 2c3d440040443464b859edd00cf10b08
-    path: Assets/Scenes/Game/01 (Stylized).unity
-    name: 01 (Stylized)
+    guid: 99c9720ab356a0642a771bea13969a05
+    path: Assets/Scenes/Player Demo.unity
+    name: Player Demo
   sceneOrder:
-  - guid: 0de1a5de855075649ae6e6c1b2bac900
-    path: Assets/Scenes/Game/MainMenu.unity
+  - guid: d778accc5006f1843836b3e0e8eed293
+    path: Assets/Scenes/MainMenu.unity
     name: MainMenu
-  - guid: 2c3d440040443464b859edd00cf10b08
-    path: Assets/Scenes/Game/01 (Stylized).unity
-    name: 01 (Stylized)
+  - guid: 99c9720ab356a0642a771bea13969a05
+    path: Assets/Scenes/Player Demo.unity
+    name: Player Demo
   sceneRules:
   - scene:
-      guid: 0de1a5de855075649ae6e6c1b2bac900
-      path: Assets/Scenes/Game/MainMenu.unity
+      guid: d778accc5006f1843836b3e0e8eed293
+      path: Assets/Scenes/MainMenu.unity
       name: MainMenu
     kind: 0
     showOnStart:
       id: MainMenu
     additiveScenes: []
   - scene:
-      guid: 2c3d440040443464b859edd00cf10b08
-      path: Assets/Scenes/Game/01 (Stylized).unity
-      name: 01 (Stylized)
+      guid: 99c9720ab356a0642a771bea13969a05
+      path: Assets/Scenes/Player Demo.unity
+      name: Player Demo
     kind: 1
     showOnStart:
       id: 
@@ -60,9 +60,9 @@ MonoBehaviour:
       targetScreen:
         id: 
       scene:
-        guid: 2c3d440040443464b859edd00cf10b08
-        path: Assets/Scenes/Game/01 (Stylized).unity
-        name: 01 (Stylized)
+        guid: 99c9720ab356a0642a771bea13969a05
+        path: Assets/Scenes/Player Demo.unity
+        name: Player Demo
       tabIndex: 0
       customActionId: 
     - buttonName: ContinueButton
@@ -70,9 +70,9 @@ MonoBehaviour:
       targetScreen:
         id: 
       scene:
-        guid: 
-        path: 
-        name: 
+        guid: 99c9720ab356a0642a771bea13969a05
+        path: Assets/Scenes/Player Demo.unity
+        name: Player Demo
       tabIndex: 0
       customActionId: Continue
     - buttonName: SettingsButton
@@ -153,8 +153,8 @@ MonoBehaviour:
       targetScreen:
         id: 
       scene:
-        guid: 0de1a5de855075649ae6e6c1b2bac900
-        path: Assets/Scenes/Game/MainMenu.unity
+        guid: d778accc5006f1843836b3e0e8eed293
+        path: Assets/Scenes/MainMenu.unity
         name: MainMenu
       tabIndex: 0
       customActionId: 
@@ -260,9 +260,9 @@ MonoBehaviour:
       targetScreen:
         id: 
       scene:
-        guid: 
-        path: 
-        name: 
+        guid: 99c9720ab356a0642a771bea13969a05
+        path: Assets/Scenes/Player Demo.unity
+        name: Player Demo
       tabIndex: 0
       customActionId: 
     - buttonName: MainMenuButton
@@ -270,9 +270,9 @@ MonoBehaviour:
       targetScreen:
         id: 
       scene:
-        guid: 
-        path: 
-        name: 
+        guid: d778accc5006f1843836b3e0e8eed293
+        path: Assets/Scenes/MainMenu.unity
+        name: MainMenu
       tabIndex: 0
       customActionId: 
     tabs: []
@@ -403,7 +403,7 @@ MonoBehaviour:
       id: World
     tabIndex: 2
     gameplayScenesOnly: 1
-  panelSettings: {fileID: 11400000, guid: a7299e9fdfed476438a2731719696ad1, type: 2}
+  panelSettings: {fileID: 11400000, guid: 2d514f911de8b1145b3a7df1c47f22d9, type: 2}
   themes:
   - {fileID: 7433441132597879392, guid: 662ba064968a8e646825b42661a6f154, type: 3}
   defaultTheme: 0

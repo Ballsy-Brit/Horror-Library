@@ -8,7 +8,7 @@ namespace MyGame.UI.EditorTools
     /// <summary>Tiny helper used by the UIConfig / UI Style inspectors: collapsible sections that remember if they are open.</summary>
     internal static class InspectorKit
     {
-        const string PrefPrefix = "Practice3D.UI.Foldout.";
+        const string PrefPrefix = "MyGame.UI.Foldout.";
 
         /// <summary>
         /// Draws a collapsible section with the given serialized fields, in order.

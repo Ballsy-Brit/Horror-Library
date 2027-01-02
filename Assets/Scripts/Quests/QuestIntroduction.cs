@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace MyGame.Quests
 {
-    [CreateAssetMenu(fileName = "Introduction_New", menuName = "Practice3D/Quests/Introduction")]
+    [CreateAssetMenu(fileName = "Introduction_New", menuName = "Game/Quests/Introduction")]
     public class QuestIntroduction : ScriptableObject
     {
         [SerializeField] private string title;

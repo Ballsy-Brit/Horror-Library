@@ -10,7 +10,7 @@ namespace MyGame.Player
     /// The flashlight moves with the camera but with damping to simulate hand movement speed.
     /// Can be toggled on/off with the T key and plays activation sounds.
     /// </summary>
-    public class FlashlightSystem : MonoBehaviour
+    public class FlashlightSystem : MonoBehaviour, IEquippable
     {
         [Header("Flashlight Setup")]
         [SerializeField] private Light flashlight;
@@ -97,7 +97,7 @@ namespace MyGame.Player
 
             // Check for toggle input using new Input System
             Keyboard keyboard = Keyboard.current;
-            if (keyboard != null && keyboard[toggleKey].wasPressedThisFrame)
+            if (keyboard != null && keyboard[toggleKey].wasPressedThisFrame && CanUse)
             {
                 ToggleFlashlight();
                 Debug.Log("[FlashlightSystem] Key pressed - toggling flashlight");
@@ -189,6 +189,26 @@ namespace MyGame.Player
                 Debug.Log($"[FlashlightSystem] Flashlight STATE: ON | Position: {flashlight.transform.position} | Intensity: {flashlight.intensity}");
             }
         }
+
+        private PlayerController controller;
+        private bool controllerSearched;
+
+        // Works without a PlayerController too.
+        private bool CanUse
+        {
+            get
+            {
+                if (!controllerSearched)
+                {
+                    controller = GetComponentInParent<PlayerController>();
+                    controllerSearched = true;
+                }
+                return controller == null || controller.Permissions.Can(PlayerCapability.Equipment);
+            }
+        }
+
+        bool IEquippable.IsActive => isFlashlightOn;
+        void IEquippable.Use() => ToggleFlashlight();
 
         public bool IsFlashlightOn => isFlashlightOn;
 

@@ -24,7 +24,7 @@ namespace MyGame.Interaction
     /// and InteractableGlow.NotifyInteracted(x) after a successful OnInteract for objects that don't notify it already.
     /// </summary>
     [DisallowMultipleComponent]
-    [AddComponentMenu("Practice3D/Interactable Glow")]
+    [AddComponentMenu("Effects/Interactable Glow")]
     public class InteractableGlow : MonoBehaviour
     {
         // ------------------------------------------------------------------ static API

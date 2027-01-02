@@ -12,7 +12,7 @@ Select it and you get collapsible sections (they remember if they are open):
 | **Settings (PlayerPrefs) & Audio** | setting defaults, AudioMixer, mixer params |
 | **Look & Layout (UI Style)** | *at the bottom of the same inspector*: colours, **all sizes**, background, title, **shaders** |
 
-The **UI Style** asset (`Create > Practice3D > UI Style`) is shown inside the UIConfig inspector, so you never have to hunt for it.
+The **UI Style** asset (`Create > Game > UI Style`) is shown inside the UIConfig inspector, so you never have to hunt for it.
 If none is assigned, press **Create UI Style next to this config and assign it**.
 Every change is written to a generated `.generated.uss` and applies live while the game runs in the editor.
 

@@ -261,6 +261,10 @@ namespace MyGame.AI
 
             // 1 & 2. Safely and completely disable player movement, input, and camera controls
             // Target scripts on the player body
+            // Also stops interaction and equipment. Never released: the scene reloads.
+            var controls = player.GetComponentInChildren<MyGame.Player.PlayerController>();
+            if (controls != null) controls.Permissions.Block(MyGame.Player.PlayerCapability.All, "Death");
+
             MonoBehaviour[] scripts = player.GetComponentsInChildren<MonoBehaviour>();
             foreach (MonoBehaviour s in scripts)
             {

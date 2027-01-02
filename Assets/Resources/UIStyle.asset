@@ -168,7 +168,7 @@ MonoBehaviour:
   menuHorizontal: 1
   menuVertical: 1
   menuMarginPercent: 8
-  titleText: OUROBOROS
+  titleText: DEMO GAME
   titleSprite: {fileID: 0}
   logoHeight: 180
   titleColor: {r: 0.84313726, g: 0.1254902, b: 0.17254902, a: 1}
